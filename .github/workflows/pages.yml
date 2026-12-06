@@ -35,6 +35,8 @@ jobs:
           cp demo/index.html _site/demo/index.html
           cp packages/progress/dist/omni-progress.global.js _site/packages/progress/dist/omni-progress.global.js
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
