@@ -2,6 +2,8 @@
 
 Standalone, zero-dependency, open-source Web Component library, starting with **`@omniwc/progress`**.
 
+- **Live Docs &amp; Playground**: `https://balajidharma.github.io/omniwc/`
+
 ## Packages
 
 - [`@omniwc/progress`](./packages/progress) — Top, Linear, and Circular progress Web Components with an `nprogress`-compatible controller and optional Next.js App Router adapter (`@omniwc/progress/next`).

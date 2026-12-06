@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>omniwc — @omniwc/progress Documentation &amp; Playground</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --fg: #111827;
+        --muted: #6b7280;
+        --border: rgba(128, 128, 128, 0.25);
+        --card: rgba(128, 128, 128, 0.05);
+        --code-bg: rgba(128, 128, 128, 0.12);
+        --accent: #3b82f6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0f19;
+          --fg: #f3f4f6;
+          --muted: #9ca3af;
+          --card: rgba(255, 255, 255, 0.03);
+          --code-bg: rgba(255, 255, 255, 0.08);
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.6;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding: 40px 20px 32px;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      main {
+        padding: 32px 20px 64px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 2rem;
+        letter-spacing: -0.02em;
+      }
+      .tagline {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        border: 1px solid var(--border);
+        background: var(--card);
+      }
+      section {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--card);
+        padding: 24px;
+        margin-bottom: 24px;
+      }
+      h2 {
+        margin-top: 0;
+        font-size: 1.25rem;
+      }
+      h3 {
+        margin-top: 20px;
+        margin-bottom: 8px;
+        font-size: 1rem;
+      }
+      pre {
+        background: var(--code-bg);
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 0.875rem;
+        line-height: 1.45;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.875em;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-top: 14px;
+      }
+      button {
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--fg);
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.9rem;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin: 16px 0;
+      }
+      label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+    <script src="../packages/progress/dist/omni-progress.global.js"></script>
+  </head>
+  <body>
+    <omni-progress id="top-bar" color="#3b82f6" height="3px"></omni-progress>
+
+    <header>
+      <div class="container">
+        <h1>@omniwc/progress</h1>
+        <p class="tagline">
+          Zero-dependency Web Components for Top, Linear, and Circular progress indicators with an
+          <code>nprogress</code>-compatible controller and optional Next.js App Router adapter.
+        </p>
+        <div class="badges">
+          <span class="badge">Zero Dependencies</span>
+          <span class="badge">Shadow DOM</span>
+          <span class="badge">GPU Composited</span>
+          <span class="badge">ESM / CJS / IIFE</span>
+          <span class="badge"><a href="./demo/">Standalone Demo</a></span>
+          <span class="badge"><a href="https://github.com/balajidharma/omniwc">GitHub</a></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section>
+        <h2>Installation</h2>
+        <pre><code>npm install @omniwc/progress
+# or
+pnpm add @omniwc/progress</code></pre>
+        <h3>ESM / Browser</h3>
+        <pre><code>import '@omniwc/progress';
+import { progress } from '@omniwc/progress';
+
+progress.start();
+setTimeout(() =&gt; progress.done(), 800);</code></pre>
+      </section>
+
+      <section>
+        <h2>1. &lt;omni-progress&gt; — Top Route Loader</h2>
+        <p>
+          Fixed top-of-viewport progress bar using <code>transform: scaleX()</code> inside Shadow DOM,
+          with concurrent <code>start()</code> / <code>done()</code> ref-counting and configurable
+          <code>delay</code>.
+        </p>
+        <div class="controls">
+          <button onclick="OmniProgress.progress.start()">Start</button>
+          <button onclick="OmniProgress.progress.inc()">Inc</button>
+          <button onclick="OmniProgress.progress.set(0.5)">Set 50%</button>
+          <button onclick="OmniProgress.progress.start(true)">Indeterminate</button>
+          <button onclick="OmniProgress.progress.done(true)">Done</button>
+          <label>
+            Color:
+            <input
+              type="color"
+              value="#3b82f6"
+              oninput="document.getElementById('top-bar').setAttribute('color', this.value)"
+            />
+          </label>
+        </div>
+        <pre><code>&lt;omni-progress color="#3b82f6" height="3px" delay="120" auto-links&gt;&lt;/omni-progress&gt;</code></pre>
+      </section>
+
+      <section>
+        <h2>2. &lt;omni-linear&gt; — Linear Progress</h2>
+        <p>Supports <code>determinate</code>, <code>buffer</code>, and <code>indeterminate</code> variants.</p>
+
+        <div class="row">
+          <omni-linear id="linear-det" value="45" color="#10b981" height="8px">
+            <span id="linear-det-label">45%</span>
+          </omni-linear>
+        </div>
+        <div class="controls">
+          <label>
+            Value:
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="45"
+              oninput="
+                const el = document.getElementById('linear-det');
+                el.value = Number(this.value);
+                document.getElementById('linear-det-label').textContent = this.value + '%';
+              "
+            />
+          </label>
+        </div>
+
+        <div class="row" style="margin-top: 20px">
+          <omni-linear id="linear-buf" variant="buffer" value="35" buffer="68" color="#6366f1" height="8px">
+            <span>Buffer</span>
+          </omni-linear>
+        </div>
+        <div class="controls">
+          <label>
+            Value:
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="35"
+              oninput="document.getElementById('linear-buf').value = Number(this.value)"
+            />
+          </label>
+          <label>
+            Buffer:
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="68"
+              oninput="document.getElementById('linear-buf').buffer = Number(this.value)"
+            />
+          </label>
+        </div>
+
+        <div class="row" style="margin-top: 20px">
+          <omni-linear variant="indeterminate" color="#f59e0b" height="6px"></omni-linear>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. &lt;omni-circular&gt; — Circular SVG Ring</h2>
+        <p>Supports <code>determinate</code> and Material-style <code>indeterminate</code> modes with a centered <code>&lt;slot&gt;</code>.</p>
+        <div class="row">
+          <omni-circular id="circ-det" value="65" size="64" thickness="5" color="#ec4899">
+            <span id="circ-label">65%</span>
+          </omni-circular>
+          <omni-circular variant="indeterminate" size="48" thickness="4" color="#3b82f6"></omni-circular>
+        </div>
+        <div class="controls">
+          <label>
+            Value:
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="65"
+              oninput="
+                const el = document.getElementById('circ-det');
+                el.value = Number(this.value);
+                document.getElementById('circ-label').textContent = this.value + '%';
+              "
+            />
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>4. Next.js App Router (<code>@omniwc/progress/next</code>)</h2>
+        <pre><code>// app/layout.tsx
+import { Suspense } from 'react';
+import { ProgressProvider } from '@omniwc/progress/next';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body&gt;
+        &lt;Suspense fallback={null}&gt;
+          &lt;ProgressProvider color="#3b82f6" delay={120}&gt;
+            {children}
+          &lt;/ProgressProvider&gt;
+        &lt;/Suspense&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>CSS Custom Properties</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Default</th>
+              <th>Applies To</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--progress-color</code></td>
+              <td><code>#29d</code></td>
+              <td>All components</td>
+            </tr>
+            <tr>
+              <td><code>--progress-track-color</code></td>
+              <td><code>rgba(41, 157, 255, 0.2)</code></td>
+              <td><code>&lt;omni-linear&gt;</code>, <code>&lt;omni-circular&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>--progress-height</code></td>
+              <td><code>3px</code> / <code>6px</code></td>
+              <td><code>&lt;omni-progress&gt;</code>, <code>&lt;omni-linear&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>--progress-size</code></td>
+              <td><code>40px</code></td>
+              <td><code>&lt;omni-circular&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>--progress-z-index</code></td>
+              <td><code>9999</code></td>
+              <td><code>&lt;omni-progress&gt;</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
