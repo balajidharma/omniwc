@@ -1,0 +1,81 @@
+{
+  "name": "@omniwc/progress",
+  "version": "0.1.0",
+  "description": "Zero-dependency Web Components for top, linear, and circular progress indicators with NProgress-compatible API and Next.js App Router adapter.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/index.cjs",
+    "./dist/linear-element.js",
+    "./dist/circular-element.js"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./linear": {
+      "types": "./dist/linear-element.d.ts",
+      "import": "./dist/linear-element.js",
+      "require": "./dist/linear-element.cjs"
+    },
+    "./circular": {
+      "types": "./dist/circular-element.d.ts",
+      "import": "./dist/circular-element.js",
+      "require": "./dist/circular-element.cjs"
+    },
+    "./next": {
+      "types": "./dist/next.d.ts",
+      "import": "./dist/next.js",
+      "require": "./dist/next.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "web-components",
+    "progress",
+    "nprogress",
+    "linear-progress",
+    "circular-progress",
+    "nextjs",
+    "shadow-dom",
+    "zero-dependency"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/balajidharma/omniwc.git",
+    "directory": "packages/progress"
+  },
+  "peerDependencies": {
+    "next": ">=13.0.0",
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.10",
+    "happy-dom": "^17.4.4",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
