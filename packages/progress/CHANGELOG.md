@@ -1,5 +1,11 @@
 # @omniwc/progress
 
+## 0.6.1
+
+### Patch Changes
+
+- Inline `@omniwc/tokens` TypeScript declarations into `dist/*.d.ts` via `tsup` `dts.resolve` so `@omniwc/progress` has zero runtime or type-level dependency on `@omniwc/tokens`.
+
 ## 0.6.0
 
 ### Minor Changes

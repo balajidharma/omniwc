@@ -2,9 +2,13 @@
 
 `omniwc` uses a **2-tier CSS Custom Property (Design Token)** architecture that pierces Shadow DOM natively with zero runtime overhead.
 
-## Tier 1: Global UI Kit Theme Tokens (`@omniwc/tokens`)
+## Tier 1: Global UI Kit Theme Tokens (`@omniwc/tokens`, Optional)
 
-Import the optional shared stylesheet once in your app root, or define `--omni-*` variables on `:root` (and `.dark` / `[data-theme="dark"]`). Every token automatically falls back to shadcn/Tailwind CSS variables (`--primary`, `--secondary`, `--destructive`, `--radius`) when present:
+`@omniwc/*` components work standalone with built-in fallbacks. If you want shared `--omni-*` variables and `.dark` mode presets across multiple components, install `@omniwc/tokens` in your app and import `tokens.css` once in your root stylesheet (every token automatically falls back to shadcn/Tailwind CSS variables `--primary`, `--secondary`, `--destructive`, `--radius` when present):
+
+```bash
+npm install @omniwc/tokens
+```
 
 ```css
 @import '@omniwc/tokens/tokens.css';

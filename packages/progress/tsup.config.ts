@@ -17,7 +17,9 @@ export default defineConfig([
       'circular-element': 'src/circular-element.ts',
     },
     format: ['esm', 'cjs'],
-    dts: true,
+    dts: {
+      resolve: ['@omniwc/tokens'],
+    },
     sourcemap: true,
     clean: false,
     treeshake: true,
@@ -28,7 +30,9 @@ export default defineConfig([
       next: 'src/next.tsx',
     },
     format: ['esm', 'cjs'],
-    dts: true,
+    dts: {
+      resolve: ['@omniwc/tokens'],
+    },
     sourcemap: true,
     clean: false,
     treeshake: true,

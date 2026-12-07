@@ -31,7 +31,7 @@ Interactive playground, installation guide, and API reference for `<omni-progres
 
 ## Installation & Setup
 
-Install `@omniwc/progress` from npm:
+Install `@omniwc/progress` from npm (`@omniwc/tokens` is **not** required—all tokens and fallbacks are built in):
 
 ```bash
 npm install @omniwc/progress

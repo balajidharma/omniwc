@@ -1,6 +1,6 @@
 {
   "name": "@omniwc/progress",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Zero-dependency Web Components for top, linear, and circular progress indicators with a lightweight imperative controller and Next.js App Router adapter.",
   "license": "MIT",
   "type": "module",

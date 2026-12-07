@@ -6,7 +6,7 @@ export {
   type ProgressListener,
 } from './controller';
 
-export { resolveColor, THEME_COLOR_FALLBACKS, type OmniThemeColor } from './theme';
+export { resolveColor, THEME_COLOR_FALLBACKS, type OmniThemeColor } from '@omniwc/tokens';
 
 export {
   OmniRouteElement,
@@ -33,7 +33,7 @@ import {
   type OmniCircularElement,
   type CircularVariant,
 } from './circular-element';
-import type { OmniThemeColor } from './theme';
+import type { OmniThemeColor } from '@omniwc/tokens';
 
 export function registerAll(): void {
   defineRouteElement();

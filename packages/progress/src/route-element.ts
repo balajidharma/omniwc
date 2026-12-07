@@ -1,5 +1,5 @@
 import { progress, type ProgressOptions, type ProgressState } from './controller';
-import { resolveColor } from './theme';
+import { resolveColor } from '@omniwc/tokens';
 
 const BaseElement =
   typeof HTMLElement !== 'undefined' ? HTMLElement : (class {} as typeof HTMLElement);

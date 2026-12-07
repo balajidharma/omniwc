@@ -10,7 +10,6 @@
   - `src/route-element.ts` — `<omni-progress-route>` fixed top/bottom GPU-composited (`transform: scaleX()`) bar in Shadow DOM with `auto-links`, `indeterminate`, `spinner`, and `env(safe-area-inset-*)`.
   - `src/linear-element.ts` — `<omni-progress-linear>` inline linear bar (`determinate`, `indeterminate`, `buffer`, label `<slot>`).
   - `src/circular-element.ts` — `<omni-progress-circular>` inline SVG ring (`determinate`, `indeterminate`, centered `<slot>`).
-  - `src/theme.ts` — `resolveColor()` helper mapping `primary | secondary | success | warning | danger` to `--omni-color-*` CSS custom properties.
   - `src/next.tsx` — `@omniwc/progress/next` client-only `<ProgressProvider>` and `useProgress()` hook for Next.js App Router.
   - `src/index.ts` — Main entrypoint; exports all classes/types, `HTMLElementTagNameMap` / `JSX.IntrinsicElements` typings, and auto-registers custom elements (`registerAll()`).
   - `tests/progress.test.ts` — Vitest + `happy-dom` unit tests.

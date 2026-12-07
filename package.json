@@ -14,7 +14,7 @@
     "build:apps": "pnpm build && pnpm -r --filter './apps/*' build",
     "test": "pnpm -r --filter './packages/*' test",
     "test:e2e": "playwright test",
-    "typecheck": "pnpm --filter @omniwc/tokens build && pnpm -r --filter './packages/*' typecheck",
+    "typecheck": "pnpm -r --filter './packages/*' typecheck",
     "typecheck:apps": "pnpm -r --filter './apps/*' typecheck",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
