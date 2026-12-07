@@ -5,6 +5,7 @@ import {
   OmniProgressElement,
   ProgressController,
   progress,
+  resolveColor,
 } from '../src/index';
 
 vi.mock('react', () => ({
@@ -103,7 +104,7 @@ describe('ProgressController', () => {
   });
 });
 
-describe('<omni-progress>', () => {
+describe('<omni-progress-route>', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     progress.reset();
@@ -116,8 +117,8 @@ describe('<omni-progress>', () => {
   });
 
   it('registers custom element and updates shadow DOM on controller changes', () => {
-    expect(customElements.get('omni-progress')).toBe(OmniProgressElement);
-    const el = document.createElement('omni-progress') as OmniProgressElement;
+    expect(customElements.get('omni-progress-route')).toBe(OmniProgressElement);
+    const el = document.createElement('omni-progress-route') as OmniProgressElement;
     document.body.appendChild(el);
 
     const container = el.shadowRoot!.querySelector('.container')!;
@@ -136,7 +137,7 @@ describe('<omni-progress>', () => {
   });
 
   it('starts on internal link click when auto-links is enabled', () => {
-    const el = document.createElement('omni-progress') as OmniProgressElement;
+    const el = document.createElement('omni-progress-route') as OmniProgressElement;
     el.setAttribute('auto-links', '');
     document.body.appendChild(el);
 
@@ -158,7 +159,7 @@ describe('<omni-progress>', () => {
   });
 
   it('supports position="bottom" and safe-area-inset CSS rules', () => {
-    const el = document.createElement('omni-progress') as OmniProgressElement;
+    const el = document.createElement('omni-progress-route') as OmniProgressElement;
     el.setAttribute('position', 'bottom');
     document.body.appendChild(el);
 
@@ -170,14 +171,14 @@ describe('<omni-progress>', () => {
   });
 });
 
-describe('<omni-linear>', () => {
+describe('<omni-progress-linear>', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
   });
 
   it('renders determinate and buffer modes with clamping', () => {
-    expect(customElements.get('omni-linear')).toBe(OmniLinearElement);
-    const el = document.createElement('omni-linear') as OmniLinearElement;
+    expect(customElements.get('omni-progress-linear')).toBe(OmniLinearElement);
+    const el = document.createElement('omni-progress-linear') as OmniLinearElement;
     el.setAttribute('variant', 'buffer');
     el.setAttribute('value', '40');
     el.setAttribute('buffer', '75');
@@ -197,7 +198,7 @@ describe('<omni-linear>', () => {
   });
 
   it('removes aria-valuenow in indeterminate mode', () => {
-    const el = document.createElement('omni-linear') as OmniLinearElement;
+    const el = document.createElement('omni-progress-linear') as OmniLinearElement;
     el.setAttribute('variant', 'indeterminate');
     document.body.appendChild(el);
 
@@ -205,14 +206,14 @@ describe('<omni-linear>', () => {
   });
 });
 
-describe('<omni-circular>', () => {
+describe('<omni-progress-circular>', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
   });
 
   it('computes stroke-dashoffset for determinate value', () => {
-    expect(customElements.get('omni-circular')).toBe(OmniCircularElement);
-    const el = document.createElement('omni-circular') as OmniCircularElement;
+    expect(customElements.get('omni-progress-circular')).toBe(OmniCircularElement);
+    const el = document.createElement('omni-progress-circular') as OmniCircularElement;
     el.setAttribute('value', '50');
     el.setAttribute('size', '48');
     el.setAttribute('thickness', '4');
@@ -229,7 +230,7 @@ describe('<omni-circular>', () => {
   });
 
   it('supports indeterminate variant', () => {
-    const el = document.createElement('omni-circular') as OmniCircularElement;
+    const el = document.createElement('omni-progress-circular') as OmniCircularElement;
     el.setAttribute('variant', 'indeterminate');
     document.body.appendChild(el);
 
@@ -269,12 +270,25 @@ describe('useProgress() hook & DOM typings', () => {
   });
 
   it('infers element types from HTMLElementTagNameMap', () => {
-    const top: OmniProgressElement = document.createElement('omni-progress');
-    const linear: OmniLinearElement = document.createElement('omni-linear');
-    const circular: OmniCircularElement = document.createElement('omni-circular');
+    const top: OmniProgressElement = document.createElement('omni-progress-route');
+    const linear: OmniLinearElement = document.createElement('omni-progress-linear');
+    const circular: OmniCircularElement = document.createElement('omni-progress-circular');
 
     expect(top).toBeInstanceOf(OmniProgressElement);
     expect(linear).toBeInstanceOf(OmniLinearElement);
     expect(circular).toBeInstanceOf(OmniCircularElement);
+  });
+
+  it('resolves semantic UI kit color tokens and literal CSS colors', () => {
+    expect(resolveColor('primary')).toBe('var(--omni-color-primary, #3b82f6)');
+    expect(resolveColor('secondary')).toBe('var(--omni-color-secondary, #6366f1)');
+    expect(resolveColor('#ec4899')).toBe('#ec4899');
+
+    const el = document.createElement('omni-progress-linear');
+    el.setAttribute('color', 'secondary');
+    document.body.appendChild(el);
+    expect(el.style.getPropertyValue('--progress-color')).toBe(
+      'var(--omni-color-secondary, #6366f1)',
+    );
   });
 });

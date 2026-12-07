@@ -1,3 +1,5 @@
+import { resolveColor } from './theme';
+
 const BaseElement =
   typeof HTMLElement !== 'undefined' ? HTMLElement : (class {} as typeof HTMLElement);
 
@@ -36,7 +38,7 @@ const LINEAR_STYLES = `
 .bar {
   position: absolute;
   inset: 0;
-  background: var(--progress-color, #29d);
+  background: var(--progress-color, var(--omni-color-primary, #29d));
   border-radius: inherit;
   transform-origin: left center;
   transform: scaleX(0);
@@ -185,10 +187,10 @@ export class OmniLinearElement extends BaseElement {
     const radius = this.getAttribute('radius');
     if (radius) this.style.setProperty('--progress-radius', radius);
 
-    const color = this.getAttribute('color');
+    const color = resolveColor(this.getAttribute('color'));
     if (color) this.style.setProperty('--progress-color', color);
 
-    const trackColor = this.getAttribute('track-color');
+    const trackColor = resolveColor(this.getAttribute('track-color'));
     if (trackColor) this.style.setProperty('--progress-track-color', trackColor);
 
     const variant = this.variant;
@@ -209,7 +211,7 @@ export class OmniLinearElement extends BaseElement {
   }
 }
 
-export function defineLinearElement(tagName = 'omni-linear'): void {
+export function defineLinearElement(tagName = 'omni-progress-linear'): void {
   if (typeof customElements !== 'undefined' && !customElements.get(tagName)) {
     customElements.define(tagName, OmniLinearElement);
   }
@@ -219,6 +221,6 @@ defineLinearElement();
 
 declare global {
   interface HTMLElementTagNameMap {
-    'omni-linear': OmniLinearElement;
+    'omni-progress-linear': OmniLinearElement;
   }
 }

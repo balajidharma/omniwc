@@ -6,14 +6,15 @@
 
 - `packages/progress/` — **`@omniwc/progress`**: Top, Linear, and Circular progress Web Components, `nprogress`-compatible controller, and optional Next.js App Router adapter (`@omniwc/progress/next`).
   - `src/controller.ts` — `ProgressController` & `progress` singleton (`start`, `done`, `set`, `inc`, `configure`, concurrent ref-counting, `delay` anti-flash).
-  - `src/top-element.ts` — `<omni-progress>` fixed top-of-viewport GPU-composited (`transform: scaleX()`) bar in Shadow DOM with `auto-links`, `indeterminate`, and `spinner`.
-  - `src/linear-element.ts` — `<omni-linear>` inline linear bar (`determinate`, `indeterminate`, `buffer`, label `<slot>`).
-  - `src/circular-element.ts` — `<omni-circular>` inline SVG ring (`determinate`, `indeterminate`, centered `<slot>`).
-  - `src/next.tsx` — `@omniwc/progress/next` client-only `<ProgressProvider>` for Next.js App Router (`"use client";` preserved in `dist/next.js` and `dist/next.cjs` via `tsup` `onSuccess`).
-  - `src/index.ts` — Main entrypoint; exports all classes/types and auto-registers custom elements (`registerAll()`).
+  - `src/top-element.ts` — `<omni-progress-route>` fixed top/bottom GPU-composited (`transform: scaleX()`) bar in Shadow DOM with `auto-links`, `indeterminate`, `spinner`, and `env(safe-area-inset-*)`.
+  - `src/linear-element.ts` — `<omni-progress-linear>` inline linear bar (`determinate`, `indeterminate`, `buffer`, label `<slot>`).
+  - `src/circular-element.ts` — `<omni-progress-circular>` inline SVG ring (`determinate`, `indeterminate`, centered `<slot>`).
+  - `src/theme.ts` — `resolveColor()` helper mapping `primary | secondary | success | warning | danger` to `--omni-color-*` CSS custom properties.
+  - `src/next.tsx` — `@omniwc/progress/next` client-only `<ProgressProvider>` and `useProgress()` hook for Next.js App Router.
+  - `src/index.ts` — Main entrypoint; exports all classes/types, `HTMLElementTagNameMap` / `JSX.IntrinsicElements` typings, and auto-registers custom elements (`registerAll()`).
   - `tests/progress.test.ts` — Vitest + `happy-dom` unit tests.
 - `demo/index.html` — Local interactive playground loading `../packages/progress/dist/omni-progress.global.js`.
-- `docs/index.html` — Documentation + interactive playground deployed to GitHub Pages.
+- `docs/` — VitePress multi-component documentation site (`docs/.vitepress/config.ts`, `docs/index.md`, `docs/guide/*`, `docs/components/*`).
 - `.github/workflows/`
   - `ci.yml` — Runs `pnpm typecheck`, `pnpm test`, and `pnpm build` on PRs and pushes to `main`.
   - `pages.yml` — Builds `@omniwc/progress` and deploys `docs/index.html` + `demo/index.html` + IIFE bundle to GitHub Pages.

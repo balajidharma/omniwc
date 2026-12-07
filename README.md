@@ -9,19 +9,20 @@ Standalone, zero-dependency, open-source Web Component library, starting with **
 
 - **Live Docs & Playground**: https://balajidharma.github.io/omniwc/
 
-![@omniwc/progress demo](./docs/assets/demo.gif)
+![@omniwc/progress demo](./docs/public/assets/demo.gif)
 
 ## Comparison
 
 | Feature | `@omniwc/progress` | `bprogress` | `nprogress` |
 | --- | :---: | :---: | :---: |
-| **Top Route Progress Bar** | Yes | Yes | Yes |
-| **Inline Linear & Buffer Bar** (`<omni-linear>`) | Yes | No | No |
-| **Inline Circular SVG Ring** (`<omni-circular>`) | Yes | No | No |
+| **Top Route Progress Bar** (`<omni-progress-route>`) | Yes | Yes | Yes |
+| **Inline Linear & Buffer Bar** (`<omni-progress-linear>`) | Yes | No | No |
+| **Inline Circular SVG Ring** (`<omni-progress-circular>`) | Yes | No | No |
 | **Zero Runtime Dependencies** | Yes | Yes | Yes |
 | **Zero CSS Import (Shadow DOM)** | Yes | No (CSS required) | No (CSS required) |
 | **Framework-Agnostic Web Components** | Yes | No (DOM/Adapters) | No (DOM only) |
 | **Next.js App Router Adapter** | Yes (`./next`) | Yes (`@bprogress/next`) | No |
+| **UI Kit Theme Tokens (`--omni-color-*`)** | Yes | No | No |
 | **Concurrent `start()`/`done()` Ref-Counting** | Yes | Yes | No |
 | **Anti-Flash `delay` Option** | Yes | Yes | No |
 | **CDN / IIFE Global Bundle** | Yes | Yes | Yes |
@@ -45,12 +46,12 @@ npm install @omniwc/progress
   setTimeout(() => progress.done(), 800);
 </script>
 
-<omni-progress color="#29d" height="3px" position="top" auto-links></omni-progress>
-<omni-linear value="60">60%</omni-linear>
-<omni-circular value="75" size="48">75%</omni-circular>
+<omni-progress-route color="primary" height="3px" position="top" auto-links></omni-progress-route>
+<omni-progress-linear value="60" color="secondary">60%</omni-progress-linear>
+<omni-progress-circular value="75" size="48" color="primary">75%</omni-progress-circular>
 ```
 
-> Mobile-safe by default: respects `env(safe-area-inset-top)` / `env(safe-area-inset-bottom)` and supports `position="bottom"` plus `--progress-top` / `--progress-bottom` CSS variables.
+> Mobile-safe & themeable: respects `env(safe-area-inset-top)` / `env(safe-area-inset-bottom)`, supports `position="bottom"`, and reads global `--omni-color-primary` / `--omni-color-secondary` CSS tokens.
 
 ### Next.js App Router (`@omniwc/progress/next`)
 

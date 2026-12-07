@@ -6,6 +6,8 @@ export {
   type ProgressListener,
 } from './controller';
 
+export { resolveColor, type OmniThemeColor } from './theme';
+
 export {
   OmniProgressElement,
   defineTopElement,
@@ -31,6 +33,7 @@ import {
   type OmniCircularElement,
   type CircularVariant,
 } from './circular-element';
+import type { OmniThemeColor } from './theme';
 
 export function registerAll(): void {
   defineTopElement();
@@ -39,6 +42,8 @@ export function registerAll(): void {
 }
 
 registerAll();
+
+export type ProgressColor = OmniThemeColor | (string & {});
 
 export interface OmniBaseAttributes {
   id?: string;
@@ -50,7 +55,7 @@ export interface OmniBaseAttributes {
 }
 
 export interface OmniProgressAttributes extends OmniBaseAttributes {
-  color?: string;
+  color?: ProgressColor;
   height?: string;
   'z-index'?: number | string;
   speed?: number | string;
@@ -68,8 +73,8 @@ export interface OmniLinearAttributes extends OmniBaseAttributes {
   variant?: LinearVariant;
   height?: string;
   radius?: string;
-  color?: string;
-  'track-color'?: string;
+  color?: ProgressColor;
+  'track-color'?: ProgressColor;
 }
 
 export interface OmniCircularAttributes extends OmniBaseAttributes {
@@ -77,22 +82,22 @@ export interface OmniCircularAttributes extends OmniBaseAttributes {
   variant?: CircularVariant;
   size?: number | string;
   thickness?: number | string;
-  color?: string;
-  'track-color'?: string;
+  color?: ProgressColor;
+  'track-color'?: ProgressColor;
 }
 
 declare global {
   interface HTMLElementTagNameMap {
-    'omni-progress': OmniProgressElement;
-    'omni-linear': OmniLinearElement;
-    'omni-circular': OmniCircularElement;
+    'omni-progress-route': OmniProgressElement;
+    'omni-progress-linear': OmniLinearElement;
+    'omni-progress-circular': OmniCircularElement;
   }
 
   namespace JSX {
     interface IntrinsicElements {
-      'omni-progress': OmniProgressAttributes;
-      'omni-linear': OmniLinearAttributes;
-      'omni-circular': OmniCircularAttributes;
+      'omni-progress-route': OmniProgressAttributes;
+      'omni-progress-linear': OmniLinearAttributes;
+      'omni-progress-circular': OmniCircularAttributes;
     }
   }
 }
@@ -100,9 +105,9 @@ declare global {
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
-      'omni-progress': OmniProgressAttributes;
-      'omni-linear': OmniLinearAttributes;
-      'omni-circular': OmniCircularAttributes;
+      'omni-progress-route': OmniProgressAttributes;
+      'omni-progress-linear': OmniLinearAttributes;
+      'omni-progress-circular': OmniCircularAttributes;
     }
   }
 }

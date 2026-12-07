@@ -1,4 +1,5 @@
 import { progress, type ProgressOptions, type ProgressState } from './controller';
+import { resolveColor } from './theme';
 
 const BaseElement =
   typeof HTMLElement !== 'undefined' ? HTMLElement : (class {} as typeof HTMLElement);
@@ -35,8 +36,8 @@ const TOP_STYLES = `
 .bar {
   width: 100%;
   height: 100%;
-  background: var(--progress-color, #29d);
-  box-shadow: 0 0 8px var(--progress-color, #29d);
+  background: var(--progress-color, var(--omni-color-primary, #29d));
+  box-shadow: 0 0 8px var(--progress-color, var(--omni-color-primary, #29d));
   transform-origin: left center;
   transform: scaleX(0);
   transition: transform var(--progress-speed, 200ms) var(--progress-easing, ease);
@@ -57,8 +58,8 @@ const TOP_STYLES = `
   width: 18px;
   height: 18px;
   border: 2px solid transparent;
-  border-top-color: var(--progress-color, #29d);
-  border-left-color: var(--progress-color, #29d);
+  border-top-color: var(--progress-color, var(--omni-color-primary, #29d));
+  border-left-color: var(--progress-color, var(--omni-color-primary, #29d));
   border-radius: 50%;
   z-index: var(--progress-z-index, 9999);
   pointer-events: none;
@@ -225,7 +226,7 @@ export class OmniProgressElement extends BaseElement {
   private syncConfigFromAttributes(): void {
     const config: ProgressOptions = {};
 
-    const color = this.getAttribute('color');
+    const color = resolveColor(this.getAttribute('color'));
     if (color) {
       this.style.setProperty('--progress-color', color);
       config.color = color;
@@ -324,7 +325,7 @@ export class OmniProgressElement extends BaseElement {
   }
 }
 
-export function defineTopElement(tagName = 'omni-progress'): void {
+export function defineTopElement(tagName = 'omni-progress-route'): void {
   if (typeof customElements !== 'undefined' && !customElements.get(tagName)) {
     customElements.define(tagName, OmniProgressElement);
   }

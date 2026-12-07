@@ -113,7 +113,7 @@ export function ProgressProvider({
 
   return (
     <>
-      <omni-progress
+      <omni-progress-route
         color={color}
         height={height}
         delay={delay}

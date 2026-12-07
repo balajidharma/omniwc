@@ -1,3 +1,5 @@
+import { resolveColor } from './theme';
+
 const BaseElement =
   typeof HTMLElement !== 'undefined' ? HTMLElement : (class {} as typeof HTMLElement);
 
@@ -31,7 +33,7 @@ svg {
 
 .indicator {
   fill: none;
-  stroke: var(--progress-color, #29d);
+  stroke: var(--progress-color, var(--omni-color-primary, #29d));
   stroke-linecap: round;
   transition: stroke-dashoffset 250ms ease;
 }
@@ -174,10 +176,10 @@ export class OmniCircularElement extends BaseElement {
       this.style.setProperty('--progress-size', cssSize);
     }
 
-    const color = this.getAttribute('color');
+    const color = resolveColor(this.getAttribute('color'));
     if (color) this.style.setProperty('--progress-color', color);
 
-    const trackColor = this.getAttribute('track-color');
+    const trackColor = resolveColor(this.getAttribute('track-color'));
     if (trackColor) this.style.setProperty('--progress-track-color', trackColor);
 
     const thickness = clampNumber(this.getAttribute('thickness'), 1, 16, 4);
@@ -208,7 +210,7 @@ export class OmniCircularElement extends BaseElement {
   }
 }
 
-export function defineCircularElement(tagName = 'omni-circular'): void {
+export function defineCircularElement(tagName = 'omni-progress-circular'): void {
   if (typeof customElements !== 'undefined' && !customElements.get(tagName)) {
     customElements.define(tagName, OmniCircularElement);
   }
@@ -218,6 +220,6 @@ defineCircularElement();
 
 declare global {
   interface HTMLElementTagNameMap {
-    'omni-circular': OmniCircularElement;
+    'omni-progress-circular': OmniCircularElement;
   }
 }

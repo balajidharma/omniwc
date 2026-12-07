@@ -8,6 +8,11 @@
       :root {
         color-scheme: light dark;
         font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        --omni-color-primary: #3b82f6;
+        --omni-color-secondary: #6366f1;
+        --omni-color-success: #10b981;
+        --omni-color-warning: #f59e0b;
+        --omni-color-danger: #ef4444;
       }
       body {
         max-width: 820px;
@@ -67,13 +72,13 @@
     <script src="../packages/progress/dist/omni-progress.global.js"></script>
   </head>
   <body>
-    <omni-progress id="top-bar" color="#3b82f6" height="3px"></omni-progress>
+    <omni-progress-route id="top-bar" color="primary" height="3px"></omni-progress-route>
 
     <h1>@omniwc/progress</h1>
     <p class="subtitle">Zero-dependency Web Components for Top, Linear, and Circular progress.</p>
 
     <section>
-      <h2>1. &lt;omni-progress&gt; (Top Route Loader)</h2>
+      <h2>1. &lt;omni-progress-route&gt; (Route Loader)</h2>
       <div class="controls">
         <button onclick="OmniProgress.progress.start()">Start</button>
         <button onclick="OmniProgress.progress.inc()">Inc</button>
@@ -81,12 +86,14 @@
         <button onclick="OmniProgress.progress.start(true)">Indeterminate</button>
         <button onclick="OmniProgress.progress.done(true)">Done</button>
         <label>
-          Color:
-          <input
-            type="color"
-            value="#3b82f6"
-            oninput="document.getElementById('top-bar').setAttribute('color', this.value)"
-          />
+          Theme Color:
+          <select onchange="document.getElementById('top-bar').setAttribute('color', this.value)">
+            <option value="primary" selected>primary</option>
+            <option value="secondary">secondary</option>
+            <option value="success">success</option>
+            <option value="warning">warning</option>
+            <option value="danger">danger</option>
+          </select>
         </label>
         <label>
           Position:
@@ -131,11 +138,11 @@
     </section>
 
     <section>
-      <h2>2. &lt;omni-linear&gt; (Determinate, Buffer &amp; Indeterminate)</h2>
+      <h2>2. &lt;omni-progress-linear&gt; (Determinate, Buffer &amp; Indeterminate)</h2>
       <div class="row">
-        <omni-linear id="linear-det" value="45" color="#10b981" height="8px">
+        <omni-progress-linear id="linear-det" value="45" color="success" height="8px">
           <span id="linear-det-label">45%</span>
-        </omni-linear>
+        </omni-progress-linear>
       </div>
       <div class="controls">
         <label>
@@ -171,9 +178,9 @@
       </div>
 
       <div class="row" style="margin-top: 20px">
-        <omni-linear id="linear-buf" variant="buffer" value="35" buffer="68" color="#6366f1" height="8px">
+        <omni-progress-linear id="linear-buf" variant="buffer" value="35" buffer="68" color="secondary" height="8px">
           <span>Buffer</span>
-        </omni-linear>
+        </omni-progress-linear>
       </div>
       <div class="controls">
         <label>
@@ -199,17 +206,17 @@
       </div>
 
       <div class="row" style="margin-top: 20px">
-        <omni-linear variant="indeterminate" color="#f59e0b" height="6px"></omni-linear>
+        <omni-progress-linear variant="indeterminate" color="warning" height="6px"></omni-progress-linear>
       </div>
     </section>
 
     <section>
-      <h2>3. &lt;omni-circular&gt; (SVG Ring)</h2>
+      <h2>3. &lt;omni-progress-circular&gt; (SVG Ring)</h2>
       <div class="row">
-        <omni-circular id="circ-det" value="65" size="64" thickness="5" color="#ec4899">
+        <omni-progress-circular id="circ-det" value="65" size="64" thickness="5" color="#ec4899">
           <span id="circ-label">65%</span>
-        </omni-circular>
-        <omni-circular variant="indeterminate" size="48" thickness="4" color="#3b82f6"></omni-circular>
+        </omni-progress-circular>
+        <omni-progress-circular variant="indeterminate" size="48" thickness="4" color="primary"></omni-progress-circular>
       </div>
       <div class="controls">
         <label>
