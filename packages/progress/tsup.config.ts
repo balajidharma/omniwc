@@ -1,4 +1,12 @@
+import { readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'tsup';
+
+async function ensureUseClient(filePath: string): Promise<void> {
+  const content = await readFile(filePath, 'utf8');
+  if (!content.startsWith('"use client";') && !content.startsWith("'use client';")) {
+    await writeFile(filePath, `"use client";\n${content}`, 'utf8');
+  }
+}
 
 export default defineConfig([
   {
@@ -23,8 +31,9 @@ export default defineConfig([
     clean: false,
     treeshake: true,
     external: ['react', 'react/jsx-runtime', 'next', 'next/navigation'],
-    banner: {
-      js: '"use client";',
+    async onSuccess() {
+      await ensureUseClient('dist/next.js');
+      await ensureUseClient('dist/next.cjs');
     },
   },
   {
