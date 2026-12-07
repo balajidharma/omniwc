@@ -88,6 +88,45 @@
             oninput="document.getElementById('top-bar').setAttribute('color', this.value)"
           />
         </label>
+        <label>
+          Position:
+          <select onchange="document.getElementById('top-bar').setAttribute('position', this.value)">
+            <option value="top" selected>top</option>
+            <option value="bottom">bottom</option>
+          </select>
+        </label>
+        <label>
+          Height:
+          <select onchange="document.getElementById('top-bar').setAttribute('height', this.value)">
+            <option value="2px">2px</option>
+            <option value="3px" selected>3px</option>
+            <option value="5px">5px</option>
+            <option value="8px">8px</option>
+          </select>
+        </label>
+        <label>
+          Delay (ms):
+          <input
+            type="number"
+            value="0"
+            min="0"
+            max="2000"
+            step="50"
+            style="width: 72px"
+            oninput="document.getElementById('top-bar').setAttribute('delay', this.value || '0')"
+          />
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            onchange="
+              const bar = document.getElementById('top-bar');
+              if (this.checked) bar.setAttribute('spinner', '');
+              else bar.removeAttribute('spinner');
+            "
+          />
+          Spinner
+        </label>
       </div>
     </section>
 
@@ -112,6 +151,22 @@
               document.getElementById('linear-det-label').textContent = this.value + '%';
             "
           />
+        </label>
+        <label>
+          Height:
+          <select onchange="document.getElementById('linear-det').setAttribute('height', this.value)">
+            <option value="4px">4px</option>
+            <option value="8px" selected>8px</option>
+            <option value="12px">12px</option>
+          </select>
+        </label>
+        <label>
+          Radius:
+          <select onchange="document.getElementById('linear-det').setAttribute('radius', this.value)">
+            <option value="0px">0px (square)</option>
+            <option value="4px">4px</option>
+            <option value="999px" selected>pill</option>
+          </select>
         </label>
       </div>
 
@@ -169,6 +224,26 @@
               el.value = Number(this.value);
               document.getElementById('circ-label').textContent = this.value + '%';
             "
+          />
+        </label>
+        <label>
+          Size:
+          <input
+            type="range"
+            min="32"
+            max="120"
+            value="64"
+            oninput="document.getElementById('circ-det').setAttribute('size', this.value)"
+          />
+        </label>
+        <label>
+          Thickness:
+          <input
+            type="range"
+            min="2"
+            max="10"
+            value="5"
+            oninput="document.getElementById('circ-det').setAttribute('thickness', this.value)"
           />
         </label>
       </div>
