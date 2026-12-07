@@ -128,8 +128,14 @@
         gap: 8px;
         font-size: 0.9rem;
       }
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
       table {
         width: 100%;
+        min-width: 520px;
         border-collapse: collapse;
         font-size: 0.9rem;
         margin-top: 12px;
@@ -511,15 +517,16 @@ const value = ref(45);
             style="width: 100%; max-width: 640px; border-radius: 10px; border: 1px solid var(--border); display: block; margin-bottom: 16px;"
           />
         </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th><code>@omniwc/progress</code></th>
-              <th><code>bprogress</code></th>
-              <th><code>nprogress</code></th>
-            </tr>
-          </thead>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th><code>@omniwc/progress</code></th>
+                <th><code>bprogress</code></th>
+                <th><code>nprogress</code></th>
+              </tr>
+            </thead>
           <tbody>
             <tr>
               <td>Top Route Progress Bar</td>
@@ -565,12 +572,14 @@ const value = ref(45);
             </tr>
           </tbody>
         </table>
+        </div>
       </section>
 
       <section>
         <h2>CSS Custom Properties</h2>
-        <table>
-          <thead>
+        <div class="table-wrap">
+          <table>
+            <thead>
             <tr>
               <th>Property</th>
               <th>Default</th>
@@ -615,6 +624,7 @@ const value = ref(45);
             </tr>
           </tbody>
         </table>
+        </div>
       </section>
     </main>
   </body>
