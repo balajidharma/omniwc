@@ -1,6 +1,8 @@
 # @omniwc/progress
 
 [![npm version](https://img.shields.io/npm/v/@omniwc/progress)](https://www.npmjs.com/package/@omniwc/progress)
+[![npm bundle size](https://img.shields.io/bundlephobia/minzip/@omniwc/progress)](https://bundlephobia.com/package/@omniwc/progress)
+[![CI](https://github.com/balajidharma/omniwc/actions/workflows/ci.yml/badge.svg)](https://github.com/balajidharma/omniwc/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/balajidharma/omniwc/blob/main/LICENSE)
 
 Zero-dependency Web Components for top, linear, and circular progress indicators with an `nprogress`-compatible controller and optional Next.js App Router adapter.

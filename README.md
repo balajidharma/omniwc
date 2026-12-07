@@ -1,6 +1,7 @@
 # omniwc
 
 [![npm version](https://img.shields.io/npm/v/@omniwc/progress)](https://www.npmjs.com/package/@omniwc/progress)
+[![npm bundle size](https://img.shields.io/bundlephobia/minzip/@omniwc/progress)](https://bundlephobia.com/package/@omniwc/progress)
 [![CI](https://github.com/balajidharma/omniwc/actions/workflows/ci.yml/badge.svg)](https://github.com/balajidharma/omniwc/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
@@ -68,6 +69,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </body>
     </html>
   );
+}
+
+// Client Component (Server Actions / mutations)
+'use client';
+import { useProgress } from '@omniwc/progress/next';
+
+export function SaveButton() {
+  const { start, done } = useProgress();
+  return <button onClick={() => { start(); setTimeout(() => done(), 500); }}>Save</button>;
 }
 ```
 

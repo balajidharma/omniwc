@@ -215,3 +215,9 @@ export function defineCircularElement(tagName = 'omni-circular'): void {
 }
 
 defineCircularElement();
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'omni-circular': OmniCircularElement;
+  }
+}

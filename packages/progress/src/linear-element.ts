@@ -216,3 +216,9 @@ export function defineLinearElement(tagName = 'omni-linear'): void {
 }
 
 defineLinearElement();
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'omni-linear': OmniLinearElement;
+  }
+}

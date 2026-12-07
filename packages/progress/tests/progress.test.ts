@@ -7,6 +7,18 @@ import {
   progress,
 } from '../src/index';
 
+vi.mock('react', () => ({
+  useEffect: vi.fn(),
+  useMemo: (fn: () => unknown) => fn(),
+}));
+
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/',
+  useSearchParams: () => new URLSearchParams(),
+}));
+
+import { useProgress } from '../src/next';
+
 describe('ProgressController', () => {
   let ctrl: ProgressController;
 
@@ -210,5 +222,47 @@ describe('<omni-circular>', () => {
     document.body.appendChild(el);
 
     expect(el.hasAttribute('aria-valuenow')).toBe(false);
+  });
+});
+
+describe('useProgress() hook & DOM typings', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    progress.reset();
+  });
+
+  afterEach(() => {
+    progress.reset();
+    vi.useRealTimers();
+  });
+
+  it('controls shared progress state imperatively', () => {
+    const api = useProgress();
+    api.configure({ minimum: 0.1 });
+    api.start();
+    expect(api.isStarted()).toBe(true);
+    expect(api.getStatus()).toBe(0.1);
+
+    api.set(0.5);
+    expect(api.getStatus()).toBe(0.5);
+
+    api.inc(0.2);
+    expect(api.getStatus()).toBeCloseTo(0.7, 5);
+
+    api.done();
+    expect(api.getStatus()).toBe(1);
+
+    vi.advanceTimersByTime(250);
+    expect(api.getStatus()).toBeNull();
+  });
+
+  it('infers element types from HTMLElementTagNameMap', () => {
+    const top: OmniProgressElement = document.createElement('omni-progress');
+    const linear: OmniLinearElement = document.createElement('omni-linear');
+    const circular: OmniCircularElement = document.createElement('omni-circular');
+
+    expect(top).toBeInstanceOf(OmniProgressElement);
+    expect(linear).toBeInstanceOf(OmniLinearElement);
+    expect(circular).toBeInstanceOf(OmniCircularElement);
   });
 });

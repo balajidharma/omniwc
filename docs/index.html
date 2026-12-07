@@ -147,6 +147,41 @@
       a {
         color: var(--accent);
       }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .tab-btn {
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.85rem;
+      }
+      .tab-btn[aria-selected="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+      .code-wrap {
+        position: relative;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 4px 10px;
+        font-size: 0.78rem;
+        border-radius: 6px;
+      }
+      .tab-panel[hidden] {
+        display: none;
+      }
     </style>
     <script src="../packages/progress/dist/omni-progress.global.js"></script>
   </head>
@@ -297,8 +332,21 @@ setTimeout(() =&gt; progress.done(), 800);</code></pre>
       </section>
 
       <section>
-        <h2>4. Next.js App Router (<code>@omniwc/progress/next</code>)</h2>
-        <pre><code>// app/layout.tsx
+        <h2>4. Framework Integration</h2>
+        <p>Copy-paste setup for your framework — zero CSS imports required.</p>
+        <div class="tabs" role="tablist" aria-label="Framework snippets">
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="nextjs">Next.js App Router</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="react">React</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="vue">Vue 3</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="svelte">Svelte</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="astro">Astro</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="cdn">CDN &lt;script&gt;</button>
+        </div>
+
+        <div class="tab-panel" data-panel="nextjs">
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre><code>// app/layout.tsx
 import { Suspense } from 'react';
 import { ProgressProvider } from '@omniwc/progress/next';
 
@@ -314,8 +362,138 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       &lt;/body&gt;
     &lt;/html&gt;
   );
+}
+
+// Any Client Component (Server Actions / mutations)
+'use client';
+import { useProgress } from '@omniwc/progress/next';
+
+export function SaveButton() {
+  const { start, done } = useProgress();
+  async function handleSave() {
+    start();
+    try { await fetch('/api/save', { method: 'POST' }); }
+    finally { done(); }
+  }
+  return &lt;button onClick={handleSave}&gt;Save&lt;/button&gt;;
 }</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="react" hidden>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre><code>import '@omniwc/progress';
+import { progress } from '@omniwc/progress';
+
+export function App() {
+  return (
+    &lt;&gt;
+      &lt;omni-progress color="#3b82f6" auto-links /&gt;
+      &lt;omni-linear value={65}&gt;65%&lt;/omni-linear&gt;
+      &lt;omni-circular value={80} size={48}&gt;80%&lt;/omni-circular&gt;
+      &lt;button onClick={() =&gt; { progress.start(); setTimeout(() =&gt; progress.done(), 600); }}&gt;
+        Run
+      &lt;/button&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="vue" hidden>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre><code>// vite.config.ts — treat omni-* tags as custom elements
+vue({ template: { compilerOptions: { isCustomElement: (tag) =&gt; tag.startsWith('omni-') } } })
+
+&lt;!-- App.vue --&gt;
+&lt;script setup lang="ts"&gt;
+import '@omniwc/progress';
+import { ref } from 'vue';
+const value = ref(45);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;omni-progress color="#10b981" auto-links /&gt;
+  &lt;omni-linear :value="value"&gt;{{ value }}%&lt;/omni-linear&gt;
+  &lt;omni-circular :value="value" size="48"&gt;{{ value }}%&lt;/omni-circular&gt;
+&lt;/template&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="svelte" hidden>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre><code>&lt;script lang="ts"&gt;
+  import '@omniwc/progress';
+  let value = 60;
+&lt;/script&gt;
+
+&lt;omni-progress color="#f59e0b" auto-links /&gt;
+&lt;omni-linear {value}&gt;{value}%&lt;/omni-linear&gt;
+&lt;omni-circular {value} size="48"&gt;{value}%&lt;/omni-circular&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="astro" hidden>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre><code>---
+// src/layouts/Layout.astro
+---
+&lt;html&gt;
+  &lt;body&gt;
+    &lt;omni-progress color="#3b82f6" auto-links&gt;&lt;/omni-progress&gt;
+    &lt;slot /&gt;
+    &lt;script&gt;
+      import '@omniwc/progress';
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="cdn" hidden>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre><code>&lt;script src="https://unpkg.com/@omniwc/progress/dist/omni-progress.global.js"&gt;&lt;/script&gt;
+
+&lt;omni-progress color="#3b82f6" auto-links&gt;&lt;/omni-progress&gt;
+&lt;omni-linear value="50"&gt;50%&lt;/omni-linear&gt;
+&lt;omni-circular value="75" size="48"&gt;75%&lt;/omni-circular&gt;
+
+&lt;script&gt;
+  OmniProgress.progress.start();
+  setTimeout(() =&gt; OmniProgress.progress.done(), 800);
+&lt;/script&gt;</code></pre>
+          </div>
+        </div>
       </section>
+
+      <script>
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-tab');
+            document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+            document.querySelectorAll('.tab-panel').forEach((p) => {
+              p.hidden = p.getAttribute('data-panel') !== target;
+            });
+          });
+        });
+
+        async function copyCode(btn) {
+          const code = btn.nextElementSibling?.textContent || '';
+          try {
+            await navigator.clipboard.writeText(code);
+            const prev = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = prev), 1500);
+          } catch {
+            btn.textContent = 'Copy failed';
+          }
+        }
+      </script>
 
       <section>
         <h2>Comparison</h2>

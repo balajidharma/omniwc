@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { progress } from './controller';
+import { progress, type ProgressOptions } from './controller';
 import { defineTopElement, isInternalNavigationClick } from './top-element';
+import type {} from './index';
 
 export interface ProgressProviderProps {
   children?: ReactNode;
@@ -14,6 +15,45 @@ export interface ProgressProviderProps {
   zIndex?: number;
   indeterminate?: boolean;
   showSpinner?: boolean;
+}
+
+export interface UseProgressReturn {
+  start: (indeterminate?: boolean) => void;
+  done: (force?: boolean) => void;
+  set: (n: number) => void;
+  inc: (amount?: number) => void;
+  configure: (options: ProgressOptions) => void;
+  isStarted: () => boolean;
+  getStatus: () => number | null;
+}
+
+/**
+ * Imperative hook for triggering the top progress bar during Server Actions,
+ * async mutations, or custom client transitions.
+ */
+export function useProgress(): UseProgressReturn {
+  return useMemo(
+    () => ({
+      start: (indeterminate?: boolean) => {
+        progress.start(indeterminate);
+      },
+      done: (force?: boolean) => {
+        progress.done(force);
+      },
+      set: (n: number) => {
+        progress.set(n);
+      },
+      inc: (amount?: number) => {
+        progress.inc(amount);
+      },
+      configure: (options: ProgressOptions) => {
+        progress.configure(options);
+      },
+      isStarted: () => progress.isStarted(),
+      getStatus: () => progress.getStatus(),
+    }),
+    [],
+  );
 }
 
 /**
@@ -71,7 +111,6 @@ export function ProgressProvider({
 
   return (
     <>
-      {/* @ts-expect-error Custom element registered on mount */}
       <omni-progress
         color={color}
         height={height}
