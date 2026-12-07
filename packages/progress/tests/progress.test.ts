@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   OmniCircularElement,
   OmniLinearElement,
-  OmniProgressElement,
+  OmniRouteElement,
   ProgressController,
   progress,
   resolveColor,
@@ -117,8 +117,8 @@ describe('<omni-progress-route>', () => {
   });
 
   it('registers custom element and updates shadow DOM on controller changes', () => {
-    expect(customElements.get('omni-progress-route')).toBe(OmniProgressElement);
-    const el = document.createElement('omni-progress-route') as OmniProgressElement;
+    expect(customElements.get('omni-progress-route')).toBe(OmniRouteElement);
+    const el = document.createElement('omni-progress-route') as OmniRouteElement;
     document.body.appendChild(el);
 
     const container = el.shadowRoot!.querySelector('.container')!;
@@ -137,7 +137,7 @@ describe('<omni-progress-route>', () => {
   });
 
   it('starts on internal link click when auto-links is enabled', () => {
-    const el = document.createElement('omni-progress-route') as OmniProgressElement;
+    const el = document.createElement('omni-progress-route') as OmniRouteElement;
     el.setAttribute('auto-links', '');
     document.body.appendChild(el);
 
@@ -159,7 +159,7 @@ describe('<omni-progress-route>', () => {
   });
 
   it('supports position="bottom" and safe-area-inset CSS rules', () => {
-    const el = document.createElement('omni-progress-route') as OmniProgressElement;
+    const el = document.createElement('omni-progress-route') as OmniRouteElement;
     el.setAttribute('position', 'bottom');
     document.body.appendChild(el);
 
@@ -270,11 +270,11 @@ describe('useProgress() hook & DOM typings', () => {
   });
 
   it('infers element types from HTMLElementTagNameMap', () => {
-    const top: OmniProgressElement = document.createElement('omni-progress-route');
+    const route: OmniRouteElement = document.createElement('omni-progress-route');
     const linear: OmniLinearElement = document.createElement('omni-progress-linear');
     const circular: OmniCircularElement = document.createElement('omni-progress-circular');
 
-    expect(top).toBeInstanceOf(OmniProgressElement);
+    expect(route).toBeInstanceOf(OmniRouteElement);
     expect(linear).toBeInstanceOf(OmniLinearElement);
     expect(circular).toBeInstanceOf(OmniCircularElement);
   });

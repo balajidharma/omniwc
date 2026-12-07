@@ -1,5 +1,11 @@
 # @omniwc/progress
 
+## 0.5.0
+
+### Minor Changes
+
+- Rename `top-element` entrypoint and route element symbols (`OmniRouteElement`, `defineRouteElement`, `OmniRouteAttributes`) to match `<omni-progress-route>` and `./route`.
+
 ## 0.4.1
 
 ### Patch Changes

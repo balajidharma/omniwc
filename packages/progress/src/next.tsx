@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { progress, type ProgressOptions } from './controller';
-import { defineTopElement, isInternalNavigationClick } from './top-element';
+import { defineRouteElement, isInternalNavigationClick } from './route-element';
 import type {} from './index';
 
 export interface ProgressProviderProps {
@@ -59,14 +59,14 @@ export function useProgress(): UseProgressReturn {
 
 /**
  * Next.js App Router provider that automatically starts the top progress bar
- * on internal link clicks and browser `popstate`, and completes it when
- * `usePathname()` or `useSearchParams()` settles.
+ * on internal link clicks, `history.pushState`, and browser `popstate`, and
+ * completes it when `usePathname()` or `useSearchParams()` settles.
  */
 export function ProgressProvider({
   children,
   color,
   height,
-  delay = 120,
+  delay = 0,
   speed = 200,
   zIndex = 9999,
   indeterminate = false,
@@ -75,9 +75,14 @@ export function ProgressProvider({
 }: ProgressProviderProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    defineTopElement();
+    setMounted(true);
+    defineRouteElement();
+  }, []);
+
+  useEffect(() => {
     progress.configure({
       color,
       height,
@@ -103,26 +108,48 @@ export function ProgressProvider({
       progress.start(indeterminate);
     };
 
-    document.addEventListener('click', handleClick);
+    const originalPushState = window.history.pushState.bind(window.history);
+    window.history.pushState = function (
+      data: unknown,
+      unused: string,
+      url?: string | URL | null,
+    ) {
+      if (url) {
+        try {
+          const nextUrl = new URL(String(url), window.location.href);
+          if (nextUrl.href !== window.location.href && !progress.isStarted()) {
+            progress.start(indeterminate);
+          }
+        } catch {
+          // ignore malformed URL
+        }
+      }
+      return originalPushState(data, unused, url);
+    };
+
+    document.addEventListener('click', handleClick, true);
     window.addEventListener('popstate', handlePopState);
     return () => {
-      document.removeEventListener('click', handleClick);
+      document.removeEventListener('click', handleClick, true);
       window.removeEventListener('popstate', handlePopState);
+      window.history.pushState = originalPushState;
     };
   }, [indeterminate]);
 
   return (
     <>
-      <omni-progress-route
-        color={color}
-        height={height}
-        delay={delay}
-        speed={speed}
-        z-index={zIndex}
-        position={position}
-        {...(indeterminate ? { indeterminate: '' } : {})}
-        {...(showSpinner ? { spinner: '' } : {})}
-      />
+      {mounted && (
+        <omni-progress-route
+          color={color}
+          height={height}
+          delay={delay}
+          speed={speed}
+          z-index={zIndex}
+          position={position}
+          {...(indeterminate ? { indeterminate: '' } : {})}
+          {...(showSpinner ? { spinner: '' } : {})}
+        />
+      )}
       {children}
     </>
   );

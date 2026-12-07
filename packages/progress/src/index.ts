@@ -9,10 +9,10 @@ export {
 export { resolveColor, type OmniThemeColor } from './theme';
 
 export {
-  OmniProgressElement,
-  defineTopElement,
+  OmniRouteElement,
+  defineRouteElement,
   isInternalNavigationClick,
-} from './top-element';
+} from './route-element';
 
 export {
   OmniLinearElement,
@@ -26,7 +26,7 @@ export {
   type CircularVariant,
 } from './circular-element';
 
-import { defineTopElement, type OmniProgressElement } from './top-element';
+import { defineRouteElement, type OmniRouteElement } from './route-element';
 import { defineLinearElement, type OmniLinearElement, type LinearVariant } from './linear-element';
 import {
   defineCircularElement,
@@ -36,7 +36,7 @@ import {
 import type { OmniThemeColor } from './theme';
 
 export function registerAll(): void {
-  defineTopElement();
+  defineRouteElement();
   defineLinearElement();
   defineCircularElement();
 }
@@ -54,7 +54,7 @@ export interface OmniBaseAttributes {
   children?: unknown;
 }
 
-export interface OmniProgressAttributes extends OmniBaseAttributes {
+export interface OmniRouteAttributes extends OmniBaseAttributes {
   color?: ProgressColor;
   height?: string;
   'z-index'?: number | string;
@@ -88,14 +88,14 @@ export interface OmniCircularAttributes extends OmniBaseAttributes {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'omni-progress-route': OmniProgressElement;
+    'omni-progress-route': OmniRouteElement;
     'omni-progress-linear': OmniLinearElement;
     'omni-progress-circular': OmniCircularElement;
   }
 
   namespace JSX {
     interface IntrinsicElements {
-      'omni-progress-route': OmniProgressAttributes;
+      'omni-progress-route': OmniRouteAttributes;
       'omni-progress-linear': OmniLinearAttributes;
       'omni-progress-circular': OmniCircularAttributes;
     }
@@ -105,7 +105,7 @@ declare global {
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
-      'omni-progress-route': OmniProgressAttributes;
+      'omni-progress-route': OmniRouteAttributes;
       'omni-progress-linear': OmniLinearAttributes;
       'omni-progress-circular': OmniCircularAttributes;
     }

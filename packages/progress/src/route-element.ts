@@ -4,7 +4,7 @@ import { resolveColor } from './theme';
 const BaseElement =
   typeof HTMLElement !== 'undefined' ? HTMLElement : (class {} as typeof HTMLElement);
 
-const TOP_STYLES = `
+const ROUTE_STYLES = `
 :host {
   display: block;
   pointer-events: none;
@@ -142,7 +142,7 @@ export function isInternalNavigationClick(event: MouseEvent): boolean {
  * `<omni-progress-route>` — Fixed top/bottom-of-viewport GPU-composited progress bar
  * driven by Shadow DOM and CSS custom properties.
  */
-export class OmniProgressElement extends BaseElement {
+export class OmniRouteElement extends BaseElement {
   static observedAttributes = [
     'color',
     'height',
@@ -167,7 +167,7 @@ export class OmniProgressElement extends BaseElement {
     if (typeof this.attachShadow === 'function') {
       const shadow = this.attachShadow({ mode: 'open' });
       const style = document.createElement('style');
-      style.textContent = TOP_STYLES;
+      style.textContent = ROUTE_STYLES;
 
       const container = document.createElement('div');
       container.className = 'container';
@@ -286,7 +286,7 @@ export class OmniProgressElement extends BaseElement {
           this.start();
         }
       };
-      document.addEventListener('click', this.linkHandler);
+      document.addEventListener('click', this.linkHandler, true);
     } else if (!enabled) {
       this.teardownAutoLinks();
     }
@@ -294,7 +294,7 @@ export class OmniProgressElement extends BaseElement {
 
   private teardownAutoLinks(): void {
     if (this.linkHandler && typeof document !== 'undefined') {
-      document.removeEventListener('click', this.linkHandler);
+      document.removeEventListener('click', this.linkHandler, true);
       this.linkHandler = null;
     }
   }
@@ -325,16 +325,16 @@ export class OmniProgressElement extends BaseElement {
   }
 }
 
-export function defineTopElement(tagName = 'omni-progress-route'): void {
+export function defineRouteElement(tagName = 'omni-progress-route'): void {
   if (typeof customElements !== 'undefined' && !customElements.get(tagName)) {
-    customElements.define(tagName, OmniProgressElement);
+    customElements.define(tagName, OmniRouteElement);
   }
 }
 
-defineTopElement();
+defineRouteElement();
 
 declare global {
   interface HTMLElementTagNameMap {
-    'omni-progress-route': OmniProgressElement;
+    'omni-progress-route': OmniRouteElement;
   }
 }

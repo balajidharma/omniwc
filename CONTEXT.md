@@ -6,7 +6,7 @@
 
 - `packages/progress/` — **`@omniwc/progress`**: Top, Linear, and Circular progress Web Components, `nprogress`-compatible controller, and optional Next.js App Router adapter (`@omniwc/progress/next`).
   - `src/controller.ts` — `ProgressController` & `progress` singleton (`start`, `done`, `set`, `inc`, `configure`, concurrent ref-counting, `delay` anti-flash).
-  - `src/top-element.ts` — `<omni-progress-route>` fixed top/bottom GPU-composited (`transform: scaleX()`) bar in Shadow DOM with `auto-links`, `indeterminate`, `spinner`, and `env(safe-area-inset-*)`.
+  - `src/route-element.ts` — `<omni-progress-route>` fixed top/bottom GPU-composited (`transform: scaleX()`) bar in Shadow DOM with `auto-links`, `indeterminate`, `spinner`, and `env(safe-area-inset-*)`.
   - `src/linear-element.ts` — `<omni-progress-linear>` inline linear bar (`determinate`, `indeterminate`, `buffer`, label `<slot>`).
   - `src/circular-element.ts` — `<omni-progress-circular>` inline SVG ring (`determinate`, `indeterminate`, centered `<slot>`).
   - `src/theme.ts` — `resolveColor()` helper mapping `primary | secondary | success | warning | danger` to `--omni-color-*` CSS custom properties.
