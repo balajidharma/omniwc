@@ -1,0 +1,12 @@
+{
+  "name": "@omniwc/app-cdn",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "preview": "node server.mjs",
+    "build": "echo 'CDN app uses prebuilt @omniwc/progress IIFE bundle'",
+    "typecheck": "echo 'No TypeScript in CDN app'"
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@omniwc/progress — CDN</title>
+    <script src="/omni-progress.global.js"></script>
+  </head>
+  <body style="font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px;">
+    <h1>@omniwc/progress — CDN</h1>
+    <omni-progress-route color="primary" position="top" height="3px"></omni-progress-route>
+
+    <section style="display: flex; gap: 8px; margin: 16px 0;">
+      <button data-testid="route-start" onclick="OmniProgress.progress.start()">Start</button>
+      <button data-testid="route-done" onclick="OmniProgress.progress.done(true)">Done</button>
+      <button data-testid="set-value" onclick="updateValues(80)">Set 80%</button>
+    </section>
+
+    <section style="margin: 20px 0;">
+      <omni-progress-linear id="linear" value="45" color="secondary" height="8px">
+        <span id="linear-label">45%</span>
+      </omni-progress-linear>
+    </section>
+
+    <section style="margin: 20px 0;">
+      <omni-progress-circular id="circular" value="45" size="64" thickness="5" color="success">
+        <span id="circular-label">45%</span>
+      </omni-progress-circular>
+    </section>
+
+    <script>
+      function updateValues(val) {
+        document.getElementById('linear').setAttribute('value', String(val));
+        document.getElementById('linear-label').textContent = val + '%';
+        document.getElementById('circular').setAttribute('value', String(val));
+        document.getElementById('circular-label').textContent = val + '%';
+      }
+    </script>
+  </body>
+</html>

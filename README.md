@@ -84,13 +84,52 @@ export function SaveButton() {
 }
 ```
 
-## Development
+## Development & Testing
+
+### 1. Packages (Unit & DOM Tests)
 
 ```bash
 pnpm install
 pnpm typecheck
 pnpm test
 pnpm build
+```
+
+### 2. Framework Apps (`apps/*`)
+
+Runnable example/test apps live under `apps/` (`react`, `vue`, `svelte`, `next`, `cdn`). Build `@omniwc/progress` first, then typecheck or build all apps:
+
+```bash
+pnpm typecheck:apps
+pnpm build:apps
+```
+
+To run any app locally:
+
+```bash
+pnpm --filter @omniwc/app-react dev   # http://localhost:4101
+pnpm --filter @omniwc/app-vue dev     # http://localhost:4102
+pnpm --filter @omniwc/app-svelte dev  # http://localhost:4103
+pnpm --filter @omniwc/app-next dev    # http://localhost:4104
+pnpm --filter @omniwc/app-cdn dev     # http://localhost:4105 (uses dist/omni-progress.global.js)
+```
+
+### 3. End-to-End Tests (Playwright)
+
+Install Playwright's Chromium browser (and system dependencies on Linux if needed), then run the E2E suite across all 5 apps:
+
+```bash
+pnpm exec playwright install chromium
+sudo pnpm exec playwright install-deps chromium  # Linux only, if missing shared libs
+pnpm build
+pnpm test:e2e
+```
+
+### 4. Documentation Site
+
+```bash
+pnpm docs:dev    # Local VitePress dev server
+pnpm docs:build  # Production docs build
 ```
 
 ## License

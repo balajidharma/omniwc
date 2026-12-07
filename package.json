@@ -10,9 +10,12 @@
   },
   "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "build": "pnpm -r --filter ./packages/* build",
-    "test": "pnpm -r --filter ./packages/* test",
-    "typecheck": "pnpm -r --filter ./packages/* typecheck",
+    "build": "pnpm -r --filter './packages/*' build",
+    "build:apps": "pnpm build && pnpm -r --filter './apps/*' build",
+    "test": "pnpm -r --filter './packages/*' test",
+    "test:e2e": "playwright test",
+    "typecheck": "pnpm -r --filter './packages/*' typecheck",
+    "typecheck:apps": "pnpm -r --filter './apps/*' typecheck",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
@@ -22,6 +25,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.4",
+    "@playwright/test": "^1.51.1",
     "typescript": "^5.8.2",
     "vitepress": "^1.6.4"
   }

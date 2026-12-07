@@ -6,3 +6,10 @@ dist/
 coverage/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
