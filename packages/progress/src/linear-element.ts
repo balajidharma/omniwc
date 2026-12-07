@@ -90,7 +90,7 @@ function clampPercent(raw: string | null, fallback = 0): number {
 }
 
 /**
- * `<omni-linear>` — Inline linear progress bar supporting determinate,
+ * `<omni-progress-linear>` — Inline linear progress bar supporting determinate,
  * indeterminate, and buffer modes with an optional label `<slot>`.
  */
 export class OmniLinearElement extends BaseElement {

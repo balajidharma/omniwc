@@ -91,7 +91,7 @@ function clampNumber(raw: string | null, min: number, max: number, fallback: num
 }
 
 /**
- * `<omni-circular>` — Inline SVG circular progress ring supporting determinate
+ * `<omni-progress-circular>` — Inline SVG circular progress ring supporting determinate
  * and Material-style indeterminate modes with a centered `<slot>`.
  */
 export class OmniCircularElement extends BaseElement {

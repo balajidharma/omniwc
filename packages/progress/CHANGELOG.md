@@ -1,5 +1,11 @@
 # @omniwc/progress
 
+## 0.4.1
+
+### Patch Changes
+
+- Add `@omniwc/progress/route` subpath export and update documentation.
+
 ## 0.4.0
 
 ### Minor Changes

@@ -12,6 +12,7 @@ export default defineConfig([
   {
     entry: {
       index: 'src/index.ts',
+      'top-element': 'src/top-element.ts',
       'linear-element': 'src/linear-element.ts',
       'circular-element': 'src/circular-element.ts',
     },

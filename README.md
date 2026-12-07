@@ -29,7 +29,7 @@ Standalone, zero-dependency, open-source Web Component library, starting with **
 
 ## Packages
 
-- [`@omniwc/progress`](./packages/progress) — Top, Linear, and Circular progress Web Components with an `nprogress`-compatible controller and optional Next.js App Router adapter (`@omniwc/progress/next`).
+- [`@omniwc/progress`](./packages/progress) — Top, Linear, and Circular progress Web Components with an imperative progress controller and optional Next.js App Router adapter (`@omniwc/progress/next`).
 
 ## Quick Start
 

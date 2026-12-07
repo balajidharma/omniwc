@@ -50,7 +50,7 @@ function clamp(n: number, min: number, max: number): number {
 }
 
 /**
- * NProgress-compatible progress controller with concurrent ref-counting and
+ * Imperative progress controller with concurrent ref-counting and
  * configurable delay to prevent flashes on fast transitions.
  */
 export class ProgressController {

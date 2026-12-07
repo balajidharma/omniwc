@@ -1,12 +1,13 @@
 {
   "name": "@omniwc/progress",
-  "version": "0.4.0",
-  "description": "Zero-dependency Web Components for top, linear, and circular progress indicators with NProgress-compatible API and Next.js App Router adapter.",
+  "version": "0.4.1",
+  "description": "Zero-dependency Web Components for top, linear, and circular progress indicators with a lightweight imperative controller and Next.js App Router adapter.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
     "./dist/index.js",
     "./dist/index.cjs",
+    "./dist/top-element.js",
     "./dist/linear-element.js",
     "./dist/circular-element.js"
   ],
@@ -23,6 +24,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./route": {
+      "types": "./dist/top-element.d.ts",
+      "import": "./dist/top-element.js",
+      "require": "./dist/top-element.cjs"
     },
     "./linear": {
       "types": "./dist/linear-element.d.ts",

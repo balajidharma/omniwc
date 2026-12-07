@@ -5,7 +5,7 @@
 [![CI](https://github.com/balajidharma/omniwc/actions/workflows/ci.yml/badge.svg)](https://github.com/balajidharma/omniwc/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/balajidharma/omniwc/blob/main/LICENSE)
 
-Zero-dependency Web Components for top, linear, and circular progress indicators with an `nprogress`-compatible controller and optional Next.js App Router adapter.
+Zero-dependency Web Components for top, linear, and circular progress indicators with a lightweight imperative controller and optional Next.js App Router adapter.
 
 - **Live Docs & Playground**: https://balajidharma.github.io/omniwc/
 
@@ -31,7 +31,8 @@ Zero-dependency Web Components for top, linear, and circular progress indicators
 
 ## Subpath Exports
 
-- `@omniwc/progress` — Full bundle & auto-registration
-- `@omniwc/progress/linear` — `<omni-linear>` only
-- `@omniwc/progress/circular` — `<omni-circular>` only
-- `@omniwc/progress/next` — Next.js App Router `<ProgressProvider>`
+- `@omniwc/progress` — Full bundle & auto-registration (`<omni-progress-route>`, `<omni-progress-linear>`, `<omni-progress-circular>`)
+- `@omniwc/progress/route` — `<omni-progress-route>` only
+- `@omniwc/progress/linear` — `<omni-progress-linear>` only
+- `@omniwc/progress/circular` — `<omni-progress-circular>` only
+- `@omniwc/progress/next` — Next.js App Router `<ProgressProvider>` & `useProgress()`

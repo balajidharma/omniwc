@@ -139,7 +139,7 @@ export function isInternalNavigationClick(event: MouseEvent): boolean {
 }
 
 /**
- * `<omni-progress>` — Fixed top-of-viewport GPU-composited progress bar
+ * `<omni-progress-route>` — Fixed top/bottom-of-viewport GPU-composited progress bar
  * driven by Shadow DOM and CSS custom properties.
  */
 export class OmniProgressElement extends BaseElement {
@@ -332,3 +332,9 @@ export function defineTopElement(tagName = 'omni-progress-route'): void {
 }
 
 defineTopElement();
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'omni-progress-route': OmniProgressElement;
+  }
+}
