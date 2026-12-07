@@ -1,8 +1,29 @@
 # omniwc
 
-Standalone, zero-dependency, open-source Web Component library, starting with **`@omniwc/progress`**.
+[![npm version](https://img.shields.io/npm/v/@omniwc/progress)](https://www.npmjs.com/package/@omniwc/progress)
+[![CI](https://github.com/balajidharma/omniwc/actions/workflows/ci.yml/badge.svg)](https://github.com/balajidharma/omniwc/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-- **Live Docs &amp; Playground**: `https://balajidharma.github.io/omniwc/`
+Standalone, zero-dependency, open-source Web Component library, starting with **`@omniwc/progress`** — Top, Linear (determinate/buffer/indeterminate), and Circular SVG progress indicators in one Shadow DOM package.
+
+- **Live Docs & Playground**: https://balajidharma.github.io/omniwc/
+
+![@omniwc/progress demo](./docs/assets/demo.gif)
+
+## Comparison
+
+| Feature | `@omniwc/progress` | `bprogress` | `nprogress` |
+| --- | :---: | :---: | :---: |
+| **Top Route Progress Bar** | Yes | Yes | Yes |
+| **Inline Linear & Buffer Bar** (`<omni-linear>`) | Yes | No | No |
+| **Inline Circular SVG Ring** (`<omni-circular>`) | Yes | No | No |
+| **Zero Runtime Dependencies** | Yes | Yes | Yes |
+| **Zero CSS Import (Shadow DOM)** | Yes | No (CSS required) | No (CSS required) |
+| **Framework-Agnostic Web Components** | Yes | No (DOM/Adapters) | No (DOM only) |
+| **Next.js App Router Adapter** | Yes (`./next`) | Yes (`@bprogress/next`) | No |
+| **Concurrent `start()`/`done()` Ref-Counting** | Yes | Yes | No |
+| **Anti-Flash `delay` Option** | Yes | Yes | No |
+| **CDN / IIFE Global Bundle** | Yes | Yes | Yes |
 
 ## Packages
 

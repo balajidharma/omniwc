@@ -318,6 +318,71 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </section>
 
       <section>
+        <h2>Comparison</h2>
+        <p>
+          <img
+            src="./assets/demo.gif"
+            alt="@omniwc/progress animated demo"
+            style="width: 100%; max-width: 640px; border-radius: 10px; border: 1px solid var(--border); display: block; margin-bottom: 16px;"
+          />
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th><code>@omniwc/progress</code></th>
+              <th><code>bprogress</code></th>
+              <th><code>nprogress</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Top Route Progress Bar</td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td>Inline Linear &amp; Buffer Bar</td>
+              <td>Yes</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Inline Circular SVG Ring</td>
+              <td>Yes</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Zero CSS Import (Shadow DOM)</td>
+              <td>Yes</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Framework-Agnostic Web Components</td>
+              <td>Yes</td>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Next.js App Router Adapter</td>
+              <td>Yes (<code>./next</code>)</td>
+              <td>Yes</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Concurrent Ref-Counting &amp; <code>delay</code></td>
+              <td>Yes</td>
+              <td>Yes</td>
+              <td>No</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
         <h2>CSS Custom Properties</h2>
         <table>
           <thead>

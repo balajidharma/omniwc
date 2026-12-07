@@ -28,8 +28,9 @@ jobs:
       - run: pnpm build
       - name: Assemble Pages site
         run: |
-          mkdir -p _site/demo _site/packages/progress/dist
+          mkdir -p _site/demo _site/assets _site/packages/progress/dist
           cp docs/index.html _site/index.html
+          cp -r docs/assets/* _site/assets/
           sed -i 's|../packages/progress/dist/omni-progress.global.js|./omni-progress.global.js|g' _site/index.html
           cp packages/progress/dist/omni-progress.global.js _site/omni-progress.global.js
           cp demo/index.html _site/demo/index.html
