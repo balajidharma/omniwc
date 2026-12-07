@@ -1,5 +1,11 @@
 # @omniwc/progress
 
+## 0.4.0
+
+### Minor Changes
+
+- Rename custom elements to `<omni-progress-route>`, `<omni-progress-linear>`, and `<omni-progress-circular>`, and add `--omni-color-*` UI kit theme token support (`color="primary" | "secondary" | "success" | "warning" | "danger"`).
+
 ## 0.3.0
 
 ### Minor Changes
