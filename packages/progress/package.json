@@ -1,6 +1,6 @@
 {
   "name": "@omniwc/progress",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Zero-dependency Web Components for top, linear, and circular progress indicators with a lightweight imperative controller and Next.js App Router adapter.",
   "license": "MIT",
   "type": "module",
@@ -44,10 +44,14 @@
       "types": "./dist/next.d.ts",
       "import": "./dist/next.js",
       "require": "./dist/next.cjs"
+    },
+    "./vue": {
+      "types": "./vue.d.ts"
     }
   },
   "files": [
     "dist",
+    "vue.d.ts",
     "README.md"
   ],
   "scripts": {
@@ -83,6 +87,7 @@
     }
   },
   "devDependencies": {
+    "@omniwc/tokens": "workspace:*",
     "@types/react": "^19.0.10",
     "happy-dom": "^17.4.4",
     "tsup": "^8.4.0",

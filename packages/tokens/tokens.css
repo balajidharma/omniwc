@@ -1,0 +1,31 @@
+:root {
+  /* Semantic Colors (with shadcn/Tailwind fallbacks) */
+  --omni-color-primary: var(--primary, #3b82f6);
+  --omni-color-secondary: var(--secondary, #6366f1);
+  --omni-color-success: var(--success, #10b981);
+  --omni-color-warning: var(--warning, #f59e0b);
+  --omni-color-danger: var(--destructive, #ef4444);
+
+  /* Border Radius */
+  --omni-radius-sm: calc(var(--radius, 0.5rem) - 4px);
+  --omni-radius-md: calc(var(--radius, 0.5rem) - 2px);
+  --omni-radius-lg: var(--radius, 0.5rem);
+  --omni-radius-full: 9999px;
+
+  /* Spacing Scale */
+  --omni-space-1: 0.25rem;
+  --omni-space-2: 0.5rem;
+  --omni-space-3: 0.75rem;
+  --omni-space-4: 1rem;
+  --omni-space-5: 1.25rem;
+  --omni-space-6: 1.5rem;
+}
+
+.dark,
+[data-theme='dark'] {
+  --omni-color-primary: var(--primary, #60a5fa);
+  --omni-color-secondary: var(--secondary, #818cf8);
+  --omni-color-success: var(--success, #34d399);
+  --omni-color-warning: var(--warning, #fbbf24);
+  --omni-color-danger: var(--destructive, #f87171);
+}

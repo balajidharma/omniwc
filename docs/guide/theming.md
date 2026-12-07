@@ -2,11 +2,14 @@
 
 `omniwc` uses a **2-tier CSS Custom Property (Design Token)** architecture that pierces Shadow DOM natively with zero runtime overhead.
 
-## Tier 1: Global UI Kit Theme Tokens
+## Tier 1: Global UI Kit Theme Tokens (`@omniwc/tokens`)
 
-Define your brand palette once on `:root` (and override in `[data-theme="dark"]` if needed). Every `@omniwc/*` component automatically reads these tokens:
+Import the optional shared stylesheet once in your app root, or define `--omni-*` variables on `:root` (and `.dark` / `[data-theme="dark"]`). Every token automatically falls back to shadcn/Tailwind CSS variables (`--primary`, `--secondary`, `--destructive`, `--radius`) when present:
 
 ```css
+@import '@omniwc/tokens/tokens.css';
+
+/* Or override manually: */
 :root {
   --omni-color-primary: #3b82f6;
   --omni-color-secondary: #6366f1;
@@ -15,9 +18,28 @@ Define your brand palette once on `:root` (and override in `[data-theme="dark"]`
   --omni-color-danger: #ef4444;
 }
 
+.dark,
 [data-theme="dark"] {
   --omni-color-primary: #60a5fa;
   --omni-color-secondary: #818cf8;
+}
+```
+
+## Styling Shadow DOM with `::part()`
+
+Every internal element exposes a `part="..."` attribute so you can customize styles directly from standard CSS:
+
+```css
+omni-progress-linear::part(track) {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+omni-progress-linear::part(bar) {
+  border-radius: 4px;
+}
+
+omni-progress-circular::part(circle) {
+  stroke-linecap: butt;
 }
 ```
 

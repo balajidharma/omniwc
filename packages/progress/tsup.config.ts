@@ -21,6 +21,7 @@ export default defineConfig([
     sourcemap: true,
     clean: false,
     treeshake: true,
+    noExternal: ['@omniwc/tokens'],
   },
   {
     entry: {
@@ -31,6 +32,7 @@ export default defineConfig([
     sourcemap: true,
     clean: false,
     treeshake: true,
+    noExternal: ['@omniwc/tokens'],
     external: ['react', 'react/jsx-runtime', 'next', 'next/navigation'],
     async onSuccess() {
       await ensureUseClient('dist/next.js');

@@ -6,7 +6,7 @@ export {
   type ProgressListener,
 } from './controller';
 
-export { resolveColor, type OmniThemeColor } from './theme';
+export { resolveColor, THEME_COLOR_FALLBACKS, type OmniThemeColor } from './theme';
 
 export {
   OmniRouteElement,
@@ -102,6 +102,14 @@ declare global {
   }
 }
 
+declare namespace svelteHTML {
+  interface IntrinsicElements {
+    'omni-progress-route': OmniRouteAttributes;
+    'omni-progress-linear': OmniLinearAttributes;
+    'omni-progress-circular': OmniCircularAttributes;
+  }
+}
+
 declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
@@ -109,5 +117,13 @@ declare module 'react' {
       'omni-progress-linear': OmniLinearAttributes;
       'omni-progress-circular': OmniCircularAttributes;
     }
+  }
+}
+
+declare namespace svelteHTML {
+  interface IntrinsicElements {
+    'omni-progress-route': OmniRouteAttributes;
+    'omni-progress-linear': OmniLinearAttributes;
+    'omni-progress-circular': OmniCircularAttributes;
   }
 }

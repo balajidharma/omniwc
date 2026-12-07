@@ -104,6 +104,8 @@ export class OmniCircularElement extends BaseElement {
     'track-color',
   ];
 
+  private dynamicStyleEl: HTMLStyleElement | null = null;
+  private svgEl: SVGSVGElement | null = null;
   private trackCircle: SVGCircleElement | null = null;
   private indicatorCircle: SVGCircleElement | null = null;
 
@@ -114,16 +116,24 @@ export class OmniCircularElement extends BaseElement {
       const style = document.createElement('style');
       style.textContent = CIRCULAR_STYLES;
 
+      const dynamicStyle = document.createElement('style');
+
       const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('part', 'svg');
+      svg.setAttribute('role', 'progressbar');
+      svg.setAttribute('aria-valuemin', '0');
+      svg.setAttribute('aria-valuemax', '100');
       svg.setAttribute('viewBox', `0 0 ${VIEWBOX_SIZE} ${VIEWBOX_SIZE}`);
 
       const track = document.createElementNS(SVG_NS, 'circle');
       track.setAttribute('class', 'track');
+      track.setAttribute('part', 'track');
       track.setAttribute('cx', String(VIEWBOX_SIZE / 2));
       track.setAttribute('cy', String(VIEWBOX_SIZE / 2));
 
       const indicator = document.createElementNS(SVG_NS, 'circle');
       indicator.setAttribute('class', 'indicator');
+      indicator.setAttribute('part', 'circle indicator');
       indicator.setAttribute('cx', String(VIEWBOX_SIZE / 2));
       indicator.setAttribute('cy', String(VIEWBOX_SIZE / 2));
 
@@ -131,21 +141,19 @@ export class OmniCircularElement extends BaseElement {
 
       const label = document.createElement('div');
       label.className = 'label';
+      label.setAttribute('part', 'label');
       const slot = document.createElement('slot');
       label.appendChild(slot);
 
-      shadow.append(style, svg, label);
+      shadow.append(style, dynamicStyle, svg, label);
+      this.dynamicStyleEl = dynamicStyle;
+      this.svgEl = svg;
       this.trackCircle = track;
       this.indicatorCircle = indicator;
     }
   }
 
   connectedCallback(): void {
-    if (!this.hasAttribute('role')) {
-      this.setAttribute('role', 'progressbar');
-    }
-    this.setAttribute('aria-valuemin', '0');
-    this.setAttribute('aria-valuemax', '100');
     this.render();
   }
 
@@ -170,17 +178,23 @@ export class OmniCircularElement extends BaseElement {
   }
 
   private render(): void {
+    const vars: string[] = [];
+
     const size = this.getAttribute('size');
     if (size) {
       const cssSize = /^\d+$/.test(size) ? `${size}px` : size;
-      this.style.setProperty('--progress-size', cssSize);
+      vars.push(`--progress-size: ${cssSize};`);
     }
 
     const color = resolveColor(this.getAttribute('color'));
-    if (color) this.style.setProperty('--progress-color', color);
+    if (color) vars.push(`--progress-color: ${color};`);
 
     const trackColor = resolveColor(this.getAttribute('track-color'));
-    if (trackColor) this.style.setProperty('--progress-track-color', trackColor);
+    if (trackColor) vars.push(`--progress-track-color: ${trackColor};`);
+
+    if (this.dynamicStyleEl) {
+      this.dynamicStyleEl.textContent = vars.length ? `:host { ${vars.join(' ')} }` : '';
+    }
 
     const thickness = clampNumber(this.getAttribute('thickness'), 1, 16, 4);
     const radius = (VIEWBOX_SIZE - thickness) / 2;
@@ -198,13 +212,13 @@ export class OmniCircularElement extends BaseElement {
       if (this.variant === 'indeterminate') {
         this.indicatorCircle.style.strokeDasharray = '';
         this.indicatorCircle.style.strokeDashoffset = '';
-        this.removeAttribute('aria-valuenow');
+        this.svgEl?.removeAttribute('aria-valuenow');
       } else {
         const val = this.value;
         const offset = circumference - (val / 100) * circumference;
         this.indicatorCircle.style.strokeDasharray = `${circumference}`;
         this.indicatorCircle.style.strokeDashoffset = `${offset}`;
-        this.setAttribute('aria-valuenow', String(val));
+        this.svgEl?.setAttribute('aria-valuenow', String(val));
       }
     }
   }

@@ -4,6 +4,7 @@
 
 ## Repository Layout
 
+- `packages/tokens/` — **`@omniwc/tokens`**: Shared CSS design tokens (`tokens.css` with `--omni-color-*`, `--omni-radius-*`, `--omni-space-*`, `.dark` mode, and shadcn/Tailwind fallbacks) and `resolveColor()` helper.
 - `packages/progress/` — **`@omniwc/progress`**: Top, Linear, and Circular progress Web Components, `nprogress`-compatible controller, and optional Next.js App Router adapter (`@omniwc/progress/next`).
   - `src/controller.ts` — `ProgressController` & `progress` singleton (`start`, `done`, `set`, `inc`, `configure`, concurrent ref-counting, `delay` anti-flash).
   - `src/route-element.ts` — `<omni-progress-route>` fixed top/bottom GPU-composited (`transform: scaleX()`) bar in Shadow DOM with `auto-links`, `indeterminate`, `spinner`, and `env(safe-area-inset-*)`.

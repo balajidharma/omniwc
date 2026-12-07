@@ -14,7 +14,7 @@ const ROUTE_STYLES = `
   position: fixed;
   top: var(--progress-top, env(safe-area-inset-top, 0px));
   bottom: auto;
-  left: 0;
+  inset-inline-start: 0;
   width: 100%;
   height: var(--progress-height, 3px);
   z-index: var(--progress-z-index, 9999);
@@ -50,11 +50,19 @@ const ROUTE_STYLES = `
   animation: omni-top-indeterminate 1.4s infinite cubic-bezier(0.65, 0.815, 0.735, 0.395);
 }
 
+:host(:dir(rtl)) .bar {
+  transform-origin: right center;
+}
+
+:host(:dir(rtl)) .container[data-indeterminate="true"] .bar {
+  animation-name: omni-top-indeterminate-rtl;
+}
+
 .spinner {
   position: fixed;
   top: calc(14px + var(--progress-top, env(safe-area-inset-top, 0px)));
   bottom: auto;
-  right: 14px;
+  inset-inline-end: 14px;
   width: 18px;
   height: 18px;
   border: 2px solid transparent;
@@ -86,6 +94,18 @@ const ROUTE_STYLES = `
   }
   100% {
     transform: translateX(250%) scaleX(0.3);
+  }
+}
+
+@keyframes omni-top-indeterminate-rtl {
+  0% {
+    transform: translateX(100%) scaleX(0.3);
+  }
+  50% {
+    transform: translateX(-60%) scaleX(0.8);
+  }
+  100% {
+    transform: translateX(-250%) scaleX(0.3);
   }
 }
 
@@ -156,6 +176,7 @@ export class OmniRouteElement extends BaseElement {
     'position',
   ];
 
+  private dynamicStyleEl: HTMLStyleElement | null = null;
   private containerEl: HTMLDivElement | null = null;
   private barEl: HTMLDivElement | null = null;
   private spinnerEl: HTMLDivElement | null = null;
@@ -169,20 +190,26 @@ export class OmniRouteElement extends BaseElement {
       const style = document.createElement('style');
       style.textContent = ROUTE_STYLES;
 
+      const dynamicStyle = document.createElement('style');
+
       const container = document.createElement('div');
       container.className = 'container';
+      container.setAttribute('part', 'container');
       container.setAttribute('role', 'progressbar');
       container.setAttribute('aria-valuemin', '0');
       container.setAttribute('aria-valuemax', '100');
 
       const bar = document.createElement('div');
       bar.className = 'bar';
+      bar.setAttribute('part', 'bar');
       container.appendChild(bar);
 
       const spinner = document.createElement('div');
       spinner.className = 'spinner';
+      spinner.setAttribute('part', 'spinner');
 
-      shadow.append(style, container, spinner);
+      shadow.append(style, dynamicStyle, container, spinner);
+      this.dynamicStyleEl = dynamicStyle;
       this.containerEl = container;
       this.barEl = bar;
       this.spinnerEl = spinner;
@@ -225,16 +252,17 @@ export class OmniRouteElement extends BaseElement {
 
   private syncConfigFromAttributes(): void {
     const config: ProgressOptions = {};
+    const vars: string[] = [];
 
     const color = resolveColor(this.getAttribute('color'));
     if (color) {
-      this.style.setProperty('--progress-color', color);
+      vars.push(`--progress-color: ${color};`);
       config.color = color;
     }
 
     const height = this.getAttribute('height');
     if (height) {
-      this.style.setProperty('--progress-height', height);
+      vars.push(`--progress-height: ${height};`);
       config.height = height;
     }
 
@@ -242,7 +270,7 @@ export class OmniRouteElement extends BaseElement {
     if (zIndex !== null) {
       const parsed = Number(zIndex);
       if (!Number.isNaN(parsed)) {
-        this.style.setProperty('--progress-z-index', String(parsed));
+        vars.push(`--progress-z-index: ${parsed};`);
         config.zIndex = parsed;
       }
     }
@@ -251,9 +279,13 @@ export class OmniRouteElement extends BaseElement {
     if (speed !== null) {
       const parsed = Number(speed);
       if (!Number.isNaN(parsed) && parsed >= 0) {
-        this.style.setProperty('--progress-speed', `${parsed}ms`);
+        vars.push(`--progress-speed: ${parsed}ms;`);
         config.speed = parsed;
       }
+    }
+
+    if (this.dynamicStyleEl) {
+      this.dynamicStyleEl.textContent = vars.length ? `:host { ${vars.join(' ')} }` : '';
     }
 
     const delay = this.getAttribute('delay');

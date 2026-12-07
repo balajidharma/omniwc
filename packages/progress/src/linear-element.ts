@@ -12,7 +12,7 @@ const LINEAR_STYLES = `
 .wrapper {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--omni-space-2, 10px);
   width: 100%;
 }
 
@@ -20,7 +20,7 @@ const LINEAR_STYLES = `
   position: relative;
   flex: 1;
   height: var(--progress-height, 6px);
-  border-radius: var(--progress-radius, 999px);
+  border-radius: var(--progress-radius, var(--omni-radius-full, 999px));
   background: var(--progress-track-color, rgba(41, 157, 255, 0.2));
   overflow: hidden;
 }
@@ -56,6 +56,15 @@ const LINEAR_STYLES = `
   animation: omni-linear-indeterminate 1.5s infinite cubic-bezier(0.65, 0.815, 0.735, 0.395);
 }
 
+:host(:dir(rtl)) .bar,
+:host(:dir(rtl)) .buffer {
+  transform-origin: right center;
+}
+
+:host(:dir(rtl)[variant="indeterminate"]) .bar {
+  animation-name: omni-linear-indeterminate-rtl;
+}
+
 .label {
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
@@ -76,6 +85,18 @@ const LINEAR_STYLES = `
   }
   100% {
     transform: translateX(250%) scaleX(0.3);
+  }
+}
+
+@keyframes omni-linear-indeterminate-rtl {
+  0% {
+    transform: translateX(100%) scaleX(0.3);
+  }
+  50% {
+    transform: translateX(-65%) scaleX(0.85);
+  }
+  100% {
+    transform: translateX(-250%) scaleX(0.3);
   }
 }
 `;
@@ -104,6 +125,8 @@ export class OmniLinearElement extends BaseElement {
     'track-color',
   ];
 
+  private dynamicStyleEl: HTMLStyleElement | null = null;
+  private trackEl: HTMLDivElement | null = null;
   private barEl: HTMLDivElement | null = null;
   private bufferEl: HTMLDivElement | null = null;
 
@@ -114,39 +137,46 @@ export class OmniLinearElement extends BaseElement {
       const style = document.createElement('style');
       style.textContent = LINEAR_STYLES;
 
+      const dynamicStyle = document.createElement('style');
+
       const wrapper = document.createElement('div');
       wrapper.className = 'wrapper';
+      wrapper.setAttribute('part', 'wrapper');
 
       const track = document.createElement('div');
       track.className = 'track';
+      track.setAttribute('part', 'track');
+      track.setAttribute('role', 'progressbar');
+      track.setAttribute('aria-valuemin', '0');
+      track.setAttribute('aria-valuemax', '100');
 
       const buffer = document.createElement('div');
       buffer.className = 'buffer';
+      buffer.setAttribute('part', 'buffer');
 
       const bar = document.createElement('div');
       bar.className = 'bar';
+      bar.setAttribute('part', 'bar');
 
       track.append(buffer, bar);
 
       const label = document.createElement('span');
       label.className = 'label';
+      label.setAttribute('part', 'label');
       const slot = document.createElement('slot');
       label.appendChild(slot);
 
       wrapper.append(track, label);
-      shadow.append(style, wrapper);
+      shadow.append(style, dynamicStyle, wrapper);
 
+      this.dynamicStyleEl = dynamicStyle;
+      this.trackEl = track;
       this.barEl = bar;
       this.bufferEl = buffer;
     }
   }
 
   connectedCallback(): void {
-    if (!this.hasAttribute('role')) {
-      this.setAttribute('role', 'progressbar');
-    }
-    this.setAttribute('aria-valuemin', '0');
-    this.setAttribute('aria-valuemax', '100');
     this.render();
   }
 
@@ -181,27 +211,33 @@ export class OmniLinearElement extends BaseElement {
   }
 
   private render(): void {
+    const vars: string[] = [];
+
     const height = this.getAttribute('height');
-    if (height) this.style.setProperty('--progress-height', height);
+    if (height) vars.push(`--progress-height: ${height};`);
 
     const radius = this.getAttribute('radius');
-    if (radius) this.style.setProperty('--progress-radius', radius);
+    if (radius) vars.push(`--progress-radius: ${radius};`);
 
     const color = resolveColor(this.getAttribute('color'));
-    if (color) this.style.setProperty('--progress-color', color);
+    if (color) vars.push(`--progress-color: ${color};`);
 
     const trackColor = resolveColor(this.getAttribute('track-color'));
-    if (trackColor) this.style.setProperty('--progress-track-color', trackColor);
+    if (trackColor) vars.push(`--progress-track-color: ${trackColor};`);
+
+    if (this.dynamicStyleEl) {
+      this.dynamicStyleEl.textContent = vars.length ? `:host { ${vars.join(' ')} }` : '';
+    }
 
     const variant = this.variant;
     if (variant === 'indeterminate') {
-      this.removeAttribute('aria-valuenow');
+      this.trackEl?.removeAttribute('aria-valuenow');
       if (this.barEl) this.barEl.style.transform = '';
       return;
     }
 
     const val = this.value;
-    this.setAttribute('aria-valuenow', String(val));
+    this.trackEl?.setAttribute('aria-valuenow', String(val));
     if (this.barEl) {
       this.barEl.style.transform = `scaleX(${val / 100})`;
     }

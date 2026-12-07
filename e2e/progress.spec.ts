@@ -27,8 +27,8 @@ for (const app of apps) {
       }));
       expect(defined).toEqual({ route: true, linear: true, circular: true });
 
-      const linear = page.locator('omni-progress-linear');
-      const circular = page.locator('omni-progress-circular');
+      const linear = page.locator('omni-progress-linear [role="progressbar"]');
+      const circular = page.locator('omni-progress-circular [role="progressbar"]');
       await expect(linear).toHaveAttribute('aria-valuenow', '45');
       await expect(circular).toHaveAttribute('aria-valuenow', '45');
 

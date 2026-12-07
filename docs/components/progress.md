@@ -48,6 +48,8 @@ pnpm add @omniwc/progress
 | `@omniwc/progress/linear` | Registers `<omni-progress-linear>` only (`OmniLinearElement`, `defineLinearElement`). |
 | `@omniwc/progress/circular` | Registers `<omni-progress-circular>` only (`OmniCircularElement`, `defineCircularElement`). |
 | `@omniwc/progress/next` | Next.js App Router client adapter (`ProgressProvider`, `useProgress`). |
+| `@omniwc/progress/vue` | Type-only Vue 3 `GlobalComponents` augmentation for `<omni-progress-*>`. |
+| `@omniwc/tokens/tokens.css` | Optional global `--omni-*` CSS tokens (colors, radius, spacing, `.dark` mode) with shadcn/Tailwind fallbacks. |
 
 ### Framework Setup
 
@@ -246,6 +248,10 @@ export function SaveButton() {
 | `--progress-top` | `env(safe-area-inset-top, 0px)` | Top offset when `position="top"`. |
 | `--progress-bottom` | `env(safe-area-inset-bottom, 0px)` | Bottom offset when `position="bottom"`. |
 
+### CSS Parts (`::part()`)
+
+`container`, `bar`, `spinner`
+
 ## Linear
 
 `<omni-progress-linear>` renders an inline linear progress bar supporting `determinate`, `buffer`, and `indeterminate` modes with an optional label `<slot>`.
@@ -319,6 +325,10 @@ export function SaveButton() {
 | `--progress-track-color` | `rgba(41, 157, 255, 0.2)` | Track background color. |
 | `--progress-buffer-color` | `rgba(41, 157, 255, 0.4)` | Buffer bar color (`variant="buffer"`). |
 
+### CSS Parts (`::part()`)
+
+`wrapper`, `track`, `buffer`, `bar`, `label`
+
 ## Circular
 
 `<omni-progress-circular>` renders an inline SVG circular progress ring supporting `determinate` and `indeterminate` modes with a centered `<slot>`.
@@ -367,6 +377,10 @@ export function SaveButton() {
 | `--progress-size` | `40px` | Width and height of the circular host element. |
 | `--progress-color` | `var(--omni-color-primary, #29d)` | Indicator ring stroke color. |
 | `--progress-track-color` | `rgba(41, 157, 255, 0.2)` | Track ring stroke color. |
+
+### CSS Parts (`::part()`)
+
+`svg`, `track`, `circle` (alias `indicator`), `label`
 
 ## Controller API (`progress` / `ProgressController`)
 

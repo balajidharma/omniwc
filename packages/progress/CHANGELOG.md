@@ -1,5 +1,11 @@
 # @omniwc/progress
 
+## 0.6.0
+
+### Minor Changes
+
+- Add `::part()` attributes across all Shadow DOM elements, integrate `@omniwc/tokens` with shadcn/Tailwind CSS variable fallbacks, ship `@omniwc/progress/vue` and `svelteHTML` JSX typings, add RTL CSS logical properties (`:host(:dir(rtl))`), and make host elements SSR-safe (zero host `style` or `role`/`aria-*` mutations in `connectedCallback`).
+
 ## 0.5.1
 
 ### Patch Changes
