@@ -1,7 +1,7 @@
 {
   "name": "@omniwc/app-vue",
   "private": true,
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "scripts": {
     "dev": "vite --port 4102",
@@ -10,7 +10,12 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
+    "@omniwc/avatar": "workspace:*",
+    "@omniwc/badge": "workspace:*",
+    "@omniwc/button": "workspace:*",
+    "@omniwc/divider": "workspace:*",
     "@omniwc/progress": "workspace:*",
+    "@omniwc/skeleton": "workspace:*",
     "vue": "^3.5.13"
   },
   "devDependencies": {

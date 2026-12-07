@@ -1,7 +1,5 @@
+import { OmniElement, defineElement } from '@omniwc/core';
 import { resolveColor } from '@omniwc/tokens';
-
-const BaseElement =
-  typeof HTMLElement !== 'undefined' ? HTMLElement : (class {} as typeof HTMLElement);
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const VIEWBOX_SIZE = 44;
@@ -94,7 +92,7 @@ function clampNumber(raw: string | null, min: number, max: number, fallback: num
  * `<omni-progress-circular>` — Inline SVG circular progress ring supporting determinate
  * and Material-style indeterminate modes with a centered `<slot>`.
  */
-export class OmniCircularElement extends BaseElement {
+export class OmniCircularElement extends OmniElement {
   static observedAttributes = [
     'value',
     'variant',
@@ -104,20 +102,13 @@ export class OmniCircularElement extends BaseElement {
     'track-color',
   ];
 
-  private dynamicStyleEl: HTMLStyleElement | null = null;
   private svgEl: SVGSVGElement | null = null;
   private trackCircle: SVGCircleElement | null = null;
   private indicatorCircle: SVGCircleElement | null = null;
 
   constructor() {
-    super();
-    if (typeof this.attachShadow === 'function') {
-      const shadow = this.attachShadow({ mode: 'open' });
-      const style = document.createElement('style');
-      style.textContent = CIRCULAR_STYLES;
-
-      const dynamicStyle = document.createElement('style');
-
+    super(CIRCULAR_STYLES);
+    if (this.shadow) {
       const svg = document.createElementNS(SVG_NS, 'svg');
       svg.setAttribute('part', 'svg');
       svg.setAttribute('role', 'progressbar');
@@ -145,8 +136,7 @@ export class OmniCircularElement extends BaseElement {
       const slot = document.createElement('slot');
       label.appendChild(slot);
 
-      shadow.append(style, dynamicStyle, svg, label);
-      this.dynamicStyleEl = dynamicStyle;
+      this.shadow.append(svg, label);
       this.svgEl = svg;
       this.trackCircle = track;
       this.indicatorCircle = indicator;
@@ -178,23 +168,14 @@ export class OmniCircularElement extends BaseElement {
   }
 
   private render(): void {
-    const vars: string[] = [];
-
     const size = this.getAttribute('size');
-    if (size) {
-      const cssSize = /^\d+$/.test(size) ? `${size}px` : size;
-      vars.push(`--progress-size: ${cssSize};`);
-    }
+    const cssSize = size ? (/^\d+$/.test(size) ? `${size}px` : size) : null;
 
-    const color = resolveColor(this.getAttribute('color'));
-    if (color) vars.push(`--progress-color: ${color};`);
-
-    const trackColor = resolveColor(this.getAttribute('track-color'));
-    if (trackColor) vars.push(`--progress-track-color: ${trackColor};`);
-
-    if (this.dynamicStyleEl) {
-      this.dynamicStyleEl.textContent = vars.length ? `:host { ${vars.join(' ')} }` : '';
-    }
+    this.setHostVars({
+      '--progress-size': cssSize,
+      '--progress-color': resolveColor(this.getAttribute('color')),
+      '--progress-track-color': resolveColor(this.getAttribute('track-color')),
+    });
 
     const thickness = clampNumber(this.getAttribute('thickness'), 1, 16, 4);
     const radius = (VIEWBOX_SIZE - thickness) / 2;
@@ -225,9 +206,7 @@ export class OmniCircularElement extends BaseElement {
 }
 
 export function defineCircularElement(tagName = 'omni-progress-circular'): void {
-  if (typeof customElements !== 'undefined' && !customElements.get(tagName)) {
-    customElements.define(tagName, OmniCircularElement);
-  }
+  defineElement(tagName, OmniCircularElement);
 }
 
 defineCircularElement();

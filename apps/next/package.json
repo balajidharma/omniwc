@@ -1,7 +1,7 @@
 {
   "name": "@omniwc/app-next",
   "private": true,
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "scripts": {
     "dev": "next dev --port 4104",
@@ -10,7 +10,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@omniwc/avatar": "workspace:*",
+    "@omniwc/badge": "workspace:*",
+    "@omniwc/button": "workspace:*",
+    "@omniwc/divider": "workspace:*",
     "@omniwc/progress": "workspace:*",
+    "@omniwc/skeleton": "workspace:*",
     "next": "^15.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

@@ -12,10 +12,23 @@ export default defineConfig({
     },
   },
   themeConfig: {
+    search: {
+      provider: 'local',
+    },
     nav: [
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Theming', link: '/guide/theming' },
-      { text: 'Progress', link: '/components/progress' },
+      {
+        text: 'Components',
+        items: [
+          { text: 'Progress', link: '/components/progress' },
+          { text: 'Button', link: '/components/button' },
+          { text: 'Badge & Tag', link: '/components/badge' },
+          { text: 'Avatar', link: '/components/avatar' },
+          { text: 'Skeleton', link: '/components/skeleton' },
+          { text: 'Divider', link: '/components/divider' },
+        ],
+      },
     ],
     sidebar: [
       {
@@ -27,7 +40,14 @@ export default defineConfig({
       },
       {
         text: 'Components',
-        items: [{ text: 'Progress', link: '/components/progress' }],
+        items: [
+          { text: 'Progress', link: '/components/progress' },
+          { text: 'Button', link: '/components/button' },
+          { text: 'Badge & Tag', link: '/components/badge' },
+          { text: 'Avatar', link: '/components/avatar' },
+          { text: 'Skeleton', link: '/components/skeleton' },
+          { text: 'Divider', link: '/components/divider' },
+        ],
       },
     ],
     socialLinks: [{ icon: 'github', link: 'https://github.com/balajidharma/omniwc' }],

@@ -1,8 +1,6 @@
-import { progress, type ProgressOptions, type ProgressState } from './controller';
+import { OmniElement, defineElement } from '@omniwc/core';
 import { resolveColor } from '@omniwc/tokens';
-
-const BaseElement =
-  typeof HTMLElement !== 'undefined' ? HTMLElement : (class {} as typeof HTMLElement);
+import { progress, type ProgressOptions, type ProgressState } from './controller';
 
 const ROUTE_STYLES = `
 :host {
@@ -162,7 +160,7 @@ export function isInternalNavigationClick(event: MouseEvent): boolean {
  * `<omni-progress-route>` — Fixed top/bottom-of-viewport GPU-composited progress bar
  * driven by Shadow DOM and CSS custom properties.
  */
-export class OmniRouteElement extends BaseElement {
+export class OmniRouteElement extends OmniElement {
   static observedAttributes = [
     'color',
     'height',
@@ -176,7 +174,6 @@ export class OmniRouteElement extends BaseElement {
     'position',
   ];
 
-  private dynamicStyleEl: HTMLStyleElement | null = null;
   private containerEl: HTMLDivElement | null = null;
   private barEl: HTMLDivElement | null = null;
   private spinnerEl: HTMLDivElement | null = null;
@@ -184,14 +181,8 @@ export class OmniRouteElement extends BaseElement {
   private linkHandler: ((e: MouseEvent) => void) | null = null;
 
   constructor() {
-    super();
-    if (typeof this.attachShadow === 'function') {
-      const shadow = this.attachShadow({ mode: 'open' });
-      const style = document.createElement('style');
-      style.textContent = ROUTE_STYLES;
-
-      const dynamicStyle = document.createElement('style');
-
+    super(ROUTE_STYLES);
+    if (this.shadow) {
       const container = document.createElement('div');
       container.className = 'container';
       container.setAttribute('part', 'container');
@@ -208,8 +199,7 @@ export class OmniRouteElement extends BaseElement {
       spinner.className = 'spinner';
       spinner.setAttribute('part', 'spinner');
 
-      shadow.append(style, dynamicStyle, container, spinner);
-      this.dynamicStyleEl = dynamicStyle;
+      this.shadow.append(container, spinner);
       this.containerEl = container;
       this.barEl = bar;
       this.spinnerEl = spinner;
@@ -252,17 +242,17 @@ export class OmniRouteElement extends BaseElement {
 
   private syncConfigFromAttributes(): void {
     const config: ProgressOptions = {};
-    const vars: string[] = [];
+    const vars: Record<string, string | number | null> = {};
 
     const color = resolveColor(this.getAttribute('color'));
     if (color) {
-      vars.push(`--progress-color: ${color};`);
+      vars['--progress-color'] = color;
       config.color = color;
     }
 
     const height = this.getAttribute('height');
     if (height) {
-      vars.push(`--progress-height: ${height};`);
+      vars['--progress-height'] = height;
       config.height = height;
     }
 
@@ -270,7 +260,7 @@ export class OmniRouteElement extends BaseElement {
     if (zIndex !== null) {
       const parsed = Number(zIndex);
       if (!Number.isNaN(parsed)) {
-        vars.push(`--progress-z-index: ${parsed};`);
+        vars['--progress-z-index'] = parsed;
         config.zIndex = parsed;
       }
     }
@@ -279,14 +269,12 @@ export class OmniRouteElement extends BaseElement {
     if (speed !== null) {
       const parsed = Number(speed);
       if (!Number.isNaN(parsed) && parsed >= 0) {
-        vars.push(`--progress-speed: ${parsed}ms;`);
+        vars['--progress-speed'] = `${parsed}ms`;
         config.speed = parsed;
       }
     }
 
-    if (this.dynamicStyleEl) {
-      this.dynamicStyleEl.textContent = vars.length ? `:host { ${vars.join(' ')} }` : '';
-    }
+    this.setHostVars(vars);
 
     const delay = this.getAttribute('delay');
     if (delay !== null) {
@@ -358,9 +346,7 @@ export class OmniRouteElement extends BaseElement {
 }
 
 export function defineRouteElement(tagName = 'omni-progress-route'): void {
-  if (typeof customElements !== 'undefined' && !customElements.get(tagName)) {
-    customElements.define(tagName, OmniRouteElement);
-  }
+  defineElement(tagName, OmniRouteElement);
 }
 
 defineRouteElement();

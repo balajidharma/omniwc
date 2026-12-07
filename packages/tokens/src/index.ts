@@ -1,4 +1,5 @@
 export type OmniThemeColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger';
+export type OmniSize = 'sm' | 'md' | 'lg';
 
 export const THEME_COLOR_FALLBACKS: Record<OmniThemeColor, string> = {
   primary: 'var(--primary, #3b82f6)',

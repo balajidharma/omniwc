@@ -6,9 +6,25 @@
 
 `@omniwc/*` components work standalone with built-in fallbacks. If you want shared `--omni-*` variables and `.dark` mode presets across multiple components, install `@omniwc/tokens` in your app and import `tokens.css` once in your root stylesheet (every token automatically falls back to shadcn/Tailwind CSS variables `--primary`, `--secondary`, `--destructive`, `--radius` when present):
 
-```bash
+::: code-group
+
+```bash [npm]
 npm install @omniwc/tokens
 ```
+
+```bash [pnpm]
+pnpm add @omniwc/tokens
+```
+
+```bash [yarn]
+yarn add @omniwc/tokens
+```
+
+```bash [bun]
+bun add @omniwc/tokens
+```
+
+:::
 
 ```css
 @import '@omniwc/tokens/tokens.css';
@@ -20,6 +36,12 @@ npm install @omniwc/tokens
   --omni-color-success: #10b981;
   --omni-color-warning: #f59e0b;
   --omni-color-danger: #ef4444;
+  /* Typography, Radius, Elevation, Z-Index, Motion, Focus Ring */
+  --omni-font-sans: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  --omni-radius-md: calc(var(--radius, 0.5rem) - 2px);
+  --omni-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --omni-duration-fast: 150ms;
+  --omni-ring-color: var(--ring, var(--omni-color-primary));
 }
 
 .dark,

@@ -1,5 +1,11 @@
 # @omniwc/progress
 
+## 0.6.2
+
+### Patch Changes
+
+- Refactor elements onto internal `@omniwc/core` (`OmniElement` with Constructable Stylesheets and `defineElement`) while keeping zero runtime dependencies.
+
 ## 0.6.1
 
 ### Patch Changes

@@ -1,15 +1,15 @@
 import { expect, test } from '@playwright/test';
 
 const apps = [
-  { name: 'react', url: 'http://localhost:4101' },
-  { name: 'vue', url: 'http://localhost:4102' },
-  { name: 'svelte', url: 'http://localhost:4103' },
-  { name: 'next', url: 'http://localhost:4104' },
-  { name: 'cdn', url: 'http://localhost:4105' },
+  { name: 'react', url: 'http://localhost:4101', hasPrimitives: true },
+  { name: 'vue', url: 'http://localhost:4102', hasPrimitives: true },
+  { name: 'svelte', url: 'http://localhost:4103', hasPrimitives: true },
+  { name: 'next', url: 'http://localhost:4104', hasPrimitives: true },
+  { name: 'cdn', url: 'http://localhost:4105', hasPrimitives: false },
 ];
 
 for (const app of apps) {
-  test.describe(`@omniwc/progress in ${app.name}`, () => {
+  test.describe(`@omniwc in ${app.name}`, () => {
     test('registers custom elements, renders Shadow DOM, and responds to controls', async ({ page }) => {
       const errors: string[] = [];
       page.on('pageerror', (err) => errors.push(err.message));
@@ -19,7 +19,7 @@ for (const app of apps) {
 
       await page.goto(app.url, { waitUntil: 'networkidle' });
 
-      // Verify custom elements are defined and have Shadow DOM
+      // Verify progress custom elements are defined
       const defined = await page.evaluate(() => ({
         route: Boolean(customElements.get('omni-progress-route')),
         linear: Boolean(customElements.get('omni-progress-linear')),
@@ -44,6 +44,29 @@ for (const app of apps) {
       await page.getByTestId('set-value').click();
       await expect(linear).toHaveAttribute('aria-valuenow', '80');
       await expect(circular).toHaveAttribute('aria-valuenow', '80');
+
+      if (app.hasPrimitives) {
+        const primitivesDefined = await page.evaluate(() => ({
+          button: Boolean(customElements.get('omni-button')),
+          badge: Boolean(customElements.get('omni-badge')),
+          tag: Boolean(customElements.get('omni-tag')),
+          avatar: Boolean(customElements.get('omni-avatar')),
+          skeleton: Boolean(customElements.get('omni-skeleton')),
+          divider: Boolean(customElements.get('omni-divider')),
+        }));
+        expect(primitivesDefined).toEqual({
+          button: true,
+          badge: true,
+          tag: true,
+          avatar: true,
+          skeleton: true,
+          divider: true,
+        });
+
+        await expect(page.locator('omni-avatar [part="fallback"]')).toHaveText('BD');
+        await page.locator('omni-tag [part="remove"]').click();
+        await expect(page.locator('omni-tag')).toHaveCount(0);
+      }
 
       expect(errors).toEqual([]);
     });

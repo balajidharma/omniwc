@@ -18,12 +18,12 @@ export default defineConfig([
     },
     format: ['esm', 'cjs'],
     dts: {
-      resolve: ['@omniwc/tokens'],
+      resolve: ['@omniwc/tokens', '@omniwc/core'],
     },
     sourcemap: true,
     clean: false,
     treeshake: true,
-    noExternal: ['@omniwc/tokens'],
+    noExternal: ['@omniwc/tokens', '@omniwc/core'],
   },
   {
     entry: {
@@ -31,12 +31,12 @@ export default defineConfig([
     },
     format: ['esm', 'cjs'],
     dts: {
-      resolve: ['@omniwc/tokens'],
+      resolve: ['@omniwc/tokens', '@omniwc/core'],
     },
     sourcemap: true,
     clean: false,
     treeshake: true,
-    noExternal: ['@omniwc/tokens'],
+    noExternal: ['@omniwc/tokens', '@omniwc/core'],
     external: ['react', 'react/jsx-runtime', 'next', 'next/navigation'],
     async onSuccess() {
       await ensureUseClient('dist/next.js');

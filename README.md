@@ -29,7 +29,15 @@ Standalone, zero-dependency, open-source Web Component library, starting with **
 
 ## Packages
 
-- [`@omniwc/progress`](./packages/progress) — Top, Linear, and Circular progress Web Components with an imperative progress controller and optional Next.js App Router adapter (`@omniwc/progress/next`).
+- [`@omniwc/progress`](./packages/progress) — Top/bottom route loader, linear/buffer bar, and circular SVG ring with imperative controller and Next.js App Router adapter (`@omniwc/progress/next`).
+- [`@omniwc/button`](./packages/button) — `<omni-button>` and `<omni-icon-button>` with variants, sizes, loading state, and link mode.
+- [`@omniwc/badge`](./packages/badge) — `<omni-badge>` and `<omni-tag>` with variants, dot indicator, and removable `omni-remove` event.
+- [`@omniwc/avatar`](./packages/avatar) — `<omni-avatar>` and `<omni-avatar-group>` with image fallback, initials, and status indicator.
+- [`@omniwc/skeleton`](./packages/skeleton) — `<omni-skeleton>` loading placeholder (`text`, `circle`, `rect`) with reduced-motion support.
+- [`@omniwc/divider`](./packages/divider) — `<omni-divider>` horizontal/vertical separator with optional label slot.
+- [`@omniwc/tokens`](./packages/tokens) — Optional shared `--omni-*` CSS design tokens with `.dark` mode and shadcn/Tailwind fallbacks.
+
+See [ROADMAP.md](./ROADMAP.md) for upcoming Form Controls, Overlays, and Custom Elements Manifest milestones.
 
 ## Quick Start
 

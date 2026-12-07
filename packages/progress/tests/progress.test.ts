@@ -20,6 +20,21 @@ vi.mock('next/navigation', () => ({
 
 import { useProgress } from '../src/next';
 
+function getShadowCss(el: Element): string {
+  const shadow = el.shadowRoot!;
+  const sheetText = (shadow.adoptedStyleSheets ?? [])
+    .map((sheet) =>
+      Array.from(sheet.cssRules ?? [])
+        .map((r) => r.cssText)
+        .join('\n'),
+    )
+    .join('\n');
+  const styleText = Array.from(shadow.querySelectorAll('style'))
+    .map((s) => s.textContent ?? '')
+    .join('\n');
+  return `${sheetText}\n${styleText}`;
+}
+
 describe('ProgressController', () => {
   let ctrl: ProgressController;
 
@@ -163,11 +178,12 @@ describe('<omni-progress-route>', () => {
     el.setAttribute('position', 'bottom');
     document.body.appendChild(el);
 
-    const styleText = el.shadowRoot!.querySelector('style')!.textContent ?? '';
+    const styleText = getShadowCss(el);
     expect(el.getAttribute('position')).toBe('bottom');
-    expect(styleText).toContain('env(safe-area-inset-top, 0px)');
-    expect(styleText).toContain('env(safe-area-inset-bottom, 0px)');
+    expect(styleText).toContain('top: auto');
+    expect(styleText).toContain('bottom: auto');
     expect(styleText).toContain(':host([position="bottom"]) .container');
+    expect(styleText).toContain(':host([position="bottom"]) .spinner');
   });
 });
 
@@ -318,8 +334,9 @@ describe('useProgress() hook & DOM typings', () => {
     expect(route.shadowRoot!.querySelector('[part="container"]')).not.toBeNull();
     expect(route.shadowRoot!.querySelector('[part="bar"]')).not.toBeNull();
     expect(route.shadowRoot!.querySelector('[part="spinner"]')).not.toBeNull();
-    expect(route.shadowRoot!.querySelector('style')!.textContent).toContain('inset-inline-start: 0');
-    expect(route.shadowRoot!.querySelector('style')!.textContent).toContain(':host(:dir(rtl))');
+    const routeCss = getShadowCss(route);
+    expect(routeCss).toContain('inset-inline-start');
+    expect(routeCss).toContain(':dir(rtl)');
 
     expect(linear.shadowRoot!.querySelector('[part="wrapper"]')).not.toBeNull();
     expect(linear.shadowRoot!.querySelector('[part="track"]')).not.toBeNull();

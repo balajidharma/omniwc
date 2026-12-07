@@ -33,6 +33,8 @@ import {
   type OmniCircularElement,
   type CircularVariant,
 } from './circular-element';
+export type { OmniBaseAttributes } from '@omniwc/core';
+import type { OmniBaseAttributes } from '@omniwc/core';
 import type { OmniThemeColor } from '@omniwc/tokens';
 
 export function registerAll(): void {
@@ -44,15 +46,6 @@ export function registerAll(): void {
 registerAll();
 
 export type ProgressColor = OmniThemeColor | (string & {});
-
-export interface OmniBaseAttributes {
-  id?: string;
-  class?: string;
-  className?: string;
-  style?: string | Record<string, string | number | undefined>;
-  slot?: string;
-  children?: unknown;
-}
 
 export interface OmniRouteAttributes extends OmniBaseAttributes {
   color?: ProgressColor;

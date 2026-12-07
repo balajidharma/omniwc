@@ -1,7 +1,5 @@
+import { OmniElement, defineElement } from '@omniwc/core';
 import { resolveColor } from '@omniwc/tokens';
-
-const BaseElement =
-  typeof HTMLElement !== 'undefined' ? HTMLElement : (class {} as typeof HTMLElement);
 
 const LINEAR_STYLES = `
 :host {
@@ -114,7 +112,7 @@ function clampPercent(raw: string | null, fallback = 0): number {
  * `<omni-progress-linear>` — Inline linear progress bar supporting determinate,
  * indeterminate, and buffer modes with an optional label `<slot>`.
  */
-export class OmniLinearElement extends BaseElement {
+export class OmniLinearElement extends OmniElement {
   static observedAttributes = [
     'value',
     'buffer',
@@ -125,20 +123,13 @@ export class OmniLinearElement extends BaseElement {
     'track-color',
   ];
 
-  private dynamicStyleEl: HTMLStyleElement | null = null;
   private trackEl: HTMLDivElement | null = null;
   private barEl: HTMLDivElement | null = null;
   private bufferEl: HTMLDivElement | null = null;
 
   constructor() {
-    super();
-    if (typeof this.attachShadow === 'function') {
-      const shadow = this.attachShadow({ mode: 'open' });
-      const style = document.createElement('style');
-      style.textContent = LINEAR_STYLES;
-
-      const dynamicStyle = document.createElement('style');
-
+    super(LINEAR_STYLES);
+    if (this.shadow) {
       const wrapper = document.createElement('div');
       wrapper.className = 'wrapper';
       wrapper.setAttribute('part', 'wrapper');
@@ -167,9 +158,8 @@ export class OmniLinearElement extends BaseElement {
       label.appendChild(slot);
 
       wrapper.append(track, label);
-      shadow.append(style, dynamicStyle, wrapper);
+      this.shadow.appendChild(wrapper);
 
-      this.dynamicStyleEl = dynamicStyle;
       this.trackEl = track;
       this.barEl = bar;
       this.bufferEl = buffer;
@@ -211,23 +201,12 @@ export class OmniLinearElement extends BaseElement {
   }
 
   private render(): void {
-    const vars: string[] = [];
-
-    const height = this.getAttribute('height');
-    if (height) vars.push(`--progress-height: ${height};`);
-
-    const radius = this.getAttribute('radius');
-    if (radius) vars.push(`--progress-radius: ${radius};`);
-
-    const color = resolveColor(this.getAttribute('color'));
-    if (color) vars.push(`--progress-color: ${color};`);
-
-    const trackColor = resolveColor(this.getAttribute('track-color'));
-    if (trackColor) vars.push(`--progress-track-color: ${trackColor};`);
-
-    if (this.dynamicStyleEl) {
-      this.dynamicStyleEl.textContent = vars.length ? `:host { ${vars.join(' ')} }` : '';
-    }
+    this.setHostVars({
+      '--progress-height': this.getAttribute('height'),
+      '--progress-radius': this.getAttribute('radius'),
+      '--progress-color': resolveColor(this.getAttribute('color')),
+      '--progress-track-color': resolveColor(this.getAttribute('track-color')),
+    });
 
     const variant = this.variant;
     if (variant === 'indeterminate') {
@@ -248,9 +227,7 @@ export class OmniLinearElement extends BaseElement {
 }
 
 export function defineLinearElement(tagName = 'omni-progress-linear'): void {
-  if (typeof customElements !== 'undefined' && !customElements.get(tagName)) {
-    customElements.define(tagName, OmniLinearElement);
-  }
+  defineElement(tagName, OmniLinearElement);
 }
 
 defineLinearElement();

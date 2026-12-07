@@ -1,7 +1,7 @@
 {
   "name": "@omniwc/app-svelte",
   "private": true,
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "scripts": {
     "dev": "vite --port 4103",
@@ -10,7 +10,12 @@
     "typecheck": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@omniwc/progress": "workspace:*"
+    "@omniwc/avatar": "workspace:*",
+    "@omniwc/badge": "workspace:*",
+    "@omniwc/button": "workspace:*",
+    "@omniwc/divider": "workspace:*",
+    "@omniwc/progress": "workspace:*",
+    "@omniwc/skeleton": "workspace:*"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^5.0.3",

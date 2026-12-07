@@ -15,6 +15,7 @@
     "outDir": "dist",
     "types": ["vitest/globals"],
     "paths": {
+      "@omniwc/core": ["../core/src/index.ts"],
       "@omniwc/tokens": ["../tokens/src/index.ts"]
     }
   },

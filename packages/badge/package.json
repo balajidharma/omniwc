@@ -1,0 +1,46 @@
+{
+  "name": "@omniwc/badge",
+  "version": "0.1.0",
+  "description": "Zero-dependency Badge and Tag Web Components (<omni-badge>, <omni-tag>) with variants, dot indicator, removable event, and ::part() styling.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/index.cjs"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./vue": {
+      "types": "./vue.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "vue.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@omniwc/core": "workspace:*",
+    "@omniwc/tokens": "workspace:*",
+    "@types/react": "^19.0.10",
+    "happy-dom": "^17.4.4",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

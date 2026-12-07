@@ -25,9 +25,24 @@ importers:
 
   apps/next:
     dependencies:
+      '@omniwc/avatar':
+        specifier: workspace:*
+        version: link:../../packages/avatar
+      '@omniwc/badge':
+        specifier: workspace:*
+        version: link:../../packages/badge
+      '@omniwc/button':
+        specifier: workspace:*
+        version: link:../../packages/button
+      '@omniwc/divider':
+        specifier: workspace:*
+        version: link:../../packages/divider
       '@omniwc/progress':
         specifier: workspace:*
         version: link:../../packages/progress
+      '@omniwc/skeleton':
+        specifier: workspace:*
+        version: link:../../packages/skeleton
       next:
         specifier: ^15.3.0
         version: 15.5.29(@playwright/test@1.65.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -50,9 +65,24 @@ importers:
 
   apps/react:
     dependencies:
+      '@omniwc/avatar':
+        specifier: workspace:*
+        version: link:../../packages/avatar
+      '@omniwc/badge':
+        specifier: workspace:*
+        version: link:../../packages/badge
+      '@omniwc/button':
+        specifier: workspace:*
+        version: link:../../packages/button
+      '@omniwc/divider':
+        specifier: workspace:*
+        version: link:../../packages/divider
       '@omniwc/progress':
         specifier: workspace:*
         version: link:../../packages/progress
+      '@omniwc/skeleton':
+        specifier: workspace:*
+        version: link:../../packages/skeleton
       react:
         specifier: ^19.0.0
         version: 19.3.1
@@ -78,9 +108,24 @@ importers:
 
   apps/svelte:
     dependencies:
+      '@omniwc/avatar':
+        specifier: workspace:*
+        version: link:../../packages/avatar
+      '@omniwc/badge':
+        specifier: workspace:*
+        version: link:../../packages/badge
+      '@omniwc/button':
+        specifier: workspace:*
+        version: link:../../packages/button
+      '@omniwc/divider':
+        specifier: workspace:*
+        version: link:../../packages/divider
       '@omniwc/progress':
         specifier: workspace:*
         version: link:../../packages/progress
+      '@omniwc/skeleton':
+        specifier: workspace:*
+        version: link:../../packages/skeleton
     devDependencies:
       '@sveltejs/vite-plugin-svelte':
         specifier: ^5.0.3
@@ -100,9 +145,24 @@ importers:
 
   apps/vue:
     dependencies:
+      '@omniwc/avatar':
+        specifier: workspace:*
+        version: link:../../packages/avatar
+      '@omniwc/badge':
+        specifier: workspace:*
+        version: link:../../packages/badge
+      '@omniwc/button':
+        specifier: workspace:*
+        version: link:../../packages/button
+      '@omniwc/divider':
+        specifier: workspace:*
+        version: link:../../packages/divider
       '@omniwc/progress':
         specifier: workspace:*
         version: link:../../packages/progress
+      '@omniwc/skeleton':
+        specifier: workspace:*
+        version: link:../../packages/skeleton
       vue:
         specifier: ^3.5.13
         version: 3.5.47(typescript@5.9.3)
@@ -120,6 +180,114 @@ importers:
         specifier: ^2.2.8
         version: 2.2.12(typescript@5.9.3)
 
+  packages/avatar:
+    devDependencies:
+      '@omniwc/core':
+        specifier: workspace:*
+        version: link:../core
+      '@omniwc/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      '@types/react':
+        specifier: ^19.0.10
+        version: 19.3.3
+      happy-dom:
+        specifier: ^17.4.4
+        version: 17.6.3
+      tsup:
+        specifier: ^8.4.0
+        version: 8.5.1(postcss@8.5.34)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.8.2
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.9
+        version: 3.2.7(happy-dom@17.6.3)
+
+  packages/badge:
+    devDependencies:
+      '@omniwc/core':
+        specifier: workspace:*
+        version: link:../core
+      '@omniwc/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      '@types/react':
+        specifier: ^19.0.10
+        version: 19.3.3
+      happy-dom:
+        specifier: ^17.4.4
+        version: 17.6.3
+      tsup:
+        specifier: ^8.4.0
+        version: 8.5.1(postcss@8.5.34)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.8.2
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.9
+        version: 3.2.7(happy-dom@17.6.3)
+
+  packages/button:
+    devDependencies:
+      '@omniwc/core':
+        specifier: workspace:*
+        version: link:../core
+      '@omniwc/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      '@types/react':
+        specifier: ^19.0.10
+        version: 19.3.3
+      happy-dom:
+        specifier: ^17.4.4
+        version: 17.6.3
+      tsup:
+        specifier: ^8.4.0
+        version: 8.5.1(postcss@8.5.34)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.8.2
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.9
+        version: 3.2.7(happy-dom@17.6.3)
+
+  packages/core:
+    devDependencies:
+      happy-dom:
+        specifier: ^17.4.4
+        version: 17.6.3
+      tsup:
+        specifier: ^8.4.0
+        version: 8.5.1(postcss@8.5.34)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.8.2
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.9
+        version: 3.2.7(happy-dom@17.6.3)
+
+  packages/divider:
+    devDependencies:
+      '@omniwc/core':
+        specifier: workspace:*
+        version: link:../core
+      '@types/react':
+        specifier: ^19.0.10
+        version: 19.3.3
+      happy-dom:
+        specifier: ^17.4.4
+        version: 17.6.3
+      tsup:
+        specifier: ^8.4.0
+        version: 8.5.1(postcss@8.5.34)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.8.2
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.9
+        version: 3.2.7(happy-dom@17.6.3)
+
   packages/progress:
     dependencies:
       next:
@@ -129,9 +297,33 @@ importers:
         specifier: '>=18.0.0'
         version: 19.3.1
     devDependencies:
+      '@omniwc/core':
+        specifier: workspace:*
+        version: link:../core
       '@omniwc/tokens':
         specifier: workspace:*
         version: link:../tokens
+      '@types/react':
+        specifier: ^19.0.10
+        version: 19.3.3
+      happy-dom:
+        specifier: ^17.4.4
+        version: 17.6.3
+      tsup:
+        specifier: ^8.4.0
+        version: 8.5.1(postcss@8.5.34)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.8.2
+        version: 5.9.3
+      vitest:
+        specifier: ^3.0.9
+        version: 3.2.7(happy-dom@17.6.3)
+
+  packages/skeleton:
+    devDependencies:
+      '@omniwc/core':
+        specifier: workspace:*
+        version: link:../core
       '@types/react':
         specifier: ^19.0.10
         version: 19.3.3
