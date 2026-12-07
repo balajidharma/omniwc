@@ -1,5 +1,11 @@
 # @omniwc/progress
 
+## 0.5.1
+
+### Patch Changes
+
+- Clean `dist` before running parallel `tsup` builds so `dist/next.d.ts` and `dist/next.d.cts` are reliably included in the published tarball.
+
 ## 0.5.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@omniwc/progress",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Zero-dependency Web Components for top, linear, and circular progress indicators with a lightweight imperative controller and Next.js App Router adapter.",
   "license": "MIT",
   "type": "module",
@@ -51,7 +51,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsup",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
