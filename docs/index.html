@@ -241,8 +241,15 @@ setTimeout(() =&gt; progress.done(), 800);</code></pre>
               oninput="document.getElementById('top-bar').setAttribute('color', this.value)"
             />
           </label>
+          <label>
+            Position:
+            <select onchange="document.getElementById('top-bar').setAttribute('position', this.value)">
+              <option value="top" selected>top</option>
+              <option value="bottom">bottom</option>
+            </select>
+          </label>
         </div>
-        <pre><code>&lt;omni-progress color="#3b82f6" height="3px" delay="120" auto-links&gt;&lt;/omni-progress&gt;</code></pre>
+        <pre><code>&lt;omni-progress color="#3b82f6" height="3px" position="top" delay="120" auto-links&gt;&lt;/omni-progress&gt;</code></pre>
       </section>
 
       <section>
@@ -595,6 +602,16 @@ const value = ref(45);
               <td><code>--progress-z-index</code></td>
               <td><code>9999</code></td>
               <td><code>&lt;omni-progress&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>--progress-top</code></td>
+              <td><code>env(safe-area-inset-top, 0px)</code></td>
+              <td><code>&lt;omni-progress&gt;</code> (<code>position="top"</code>)</td>
+            </tr>
+            <tr>
+              <td><code>--progress-bottom</code></td>
+              <td><code>env(safe-area-inset-bottom, 0px)</code></td>
+              <td><code>&lt;omni-progress&gt;</code> (<code>position="bottom"</code>)</td>
             </tr>
           </tbody>
         </table>

@@ -45,10 +45,12 @@ npm install @omniwc/progress
   setTimeout(() => progress.done(), 800);
 </script>
 
-<omni-progress color="#29d" height="3px" auto-links></omni-progress>
+<omni-progress color="#29d" height="3px" position="top" auto-links></omni-progress>
 <omni-linear value="60">60%</omni-linear>
 <omni-circular value="75" size="48">75%</omni-circular>
 ```
+
+> Mobile-safe by default: respects `env(safe-area-inset-top)` / `env(safe-area-inset-bottom)` and supports `position="bottom"` plus `--progress-top` / `--progress-bottom` CSS variables.
 
 ### Next.js App Router (`@omniwc/progress/next`)
 

@@ -11,7 +11,7 @@ Zero-dependency Web Components for top, linear, and circular progress indicators
 
 ## Features
 
-- **`<omni-progress>`**: Fixed top-of-viewport GPU-composited (`transform: scaleX()`) progress bar in Shadow DOM with concurrent `start()`/`done()` ref-counting, configurable `delay`, `auto-links`, and `indeterminate` mode.
+- **`<omni-progress>`**: Fixed top or bottom-of-viewport (`position="top" | "bottom"`) GPU-composited (`transform: scaleX()`) progress bar in Shadow DOM with `env(safe-area-inset-*)` mobile support, concurrent `start()`/`done()` ref-counting, configurable `delay`, `auto-links`, and `indeterminate` mode.
 - **`<omni-linear>`**: Inline linear bar supporting `determinate`, `indeterminate`, and `buffer` variants with a label `<slot>`.
 - **`<omni-circular>`**: Inline SVG progress ring supporting `determinate` and `indeterminate` variants with a centered `<slot>`.
 - **`@omniwc/progress/next`**: Optional `<ProgressProvider>` for Next.js App Router.

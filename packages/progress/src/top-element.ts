@@ -11,7 +11,8 @@ const TOP_STYLES = `
 
 .container {
   position: fixed;
-  top: 0;
+  top: var(--progress-top, env(safe-area-inset-top, 0px));
+  bottom: auto;
   left: 0;
   width: 100%;
   height: var(--progress-height, 3px);
@@ -20,6 +21,11 @@ const TOP_STYLES = `
   overflow: hidden;
   opacity: 0;
   transition: opacity var(--progress-speed, 200ms) ease;
+}
+
+:host([position="bottom"]) .container {
+  top: auto;
+  bottom: var(--progress-bottom, env(safe-area-inset-bottom, 0px));
 }
 
 .container[data-active="true"] {
@@ -45,7 +51,8 @@ const TOP_STYLES = `
 
 .spinner {
   position: fixed;
-  top: 14px;
+  top: calc(14px + var(--progress-top, env(safe-area-inset-top, 0px)));
+  bottom: auto;
   right: 14px;
   width: 18px;
   height: 18px;
@@ -58,6 +65,11 @@ const TOP_STYLES = `
   opacity: 0;
   transition: opacity var(--progress-speed, 200ms) ease;
   animation: omni-top-spin 0.6s linear infinite;
+}
+
+:host([position="bottom"]) .spinner {
+  top: auto;
+  bottom: calc(14px + var(--progress-bottom, env(safe-area-inset-bottom, 0px)));
 }
 
 .spinner[data-visible="true"] {
@@ -140,6 +152,7 @@ export class OmniProgressElement extends BaseElement {
     'auto-links',
     'indeterminate',
     'spinner',
+    'position',
   ];
 
   private containerEl: HTMLDivElement | null = null;

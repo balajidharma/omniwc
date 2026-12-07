@@ -59,6 +59,7 @@ export interface OmniProgressAttributes extends OmniBaseAttributes {
   'auto-links'?: boolean | 'true' | 'false' | '';
   indeterminate?: boolean | 'true' | 'false' | '';
   spinner?: boolean | 'true' | 'false' | '';
+  position?: 'top' | 'bottom';
 }
 
 export interface OmniLinearAttributes extends OmniBaseAttributes {

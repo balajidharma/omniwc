@@ -15,6 +15,7 @@ export interface ProgressProviderProps {
   zIndex?: number;
   indeterminate?: boolean;
   showSpinner?: boolean;
+  position?: 'top' | 'bottom';
 }
 
 export interface UseProgressReturn {
@@ -70,6 +71,7 @@ export function ProgressProvider({
   zIndex = 9999,
   indeterminate = false,
   showSpinner = false,
+  position = 'top',
 }: ProgressProviderProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -117,6 +119,7 @@ export function ProgressProvider({
         delay={delay}
         speed={speed}
         z-index={zIndex}
+        position={position}
         {...(indeterminate ? { indeterminate: '' } : {})}
         {...(showSpinner ? { spinner: '' } : {})}
       />

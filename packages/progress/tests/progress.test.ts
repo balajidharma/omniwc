@@ -156,6 +156,18 @@ describe('<omni-progress>', () => {
     externalLink.click();
     expect(progress.isStarted()).toBe(false);
   });
+
+  it('supports position="bottom" and safe-area-inset CSS rules', () => {
+    const el = document.createElement('omni-progress') as OmniProgressElement;
+    el.setAttribute('position', 'bottom');
+    document.body.appendChild(el);
+
+    const styleText = el.shadowRoot!.querySelector('style')!.textContent ?? '';
+    expect(el.getAttribute('position')).toBe('bottom');
+    expect(styleText).toContain('env(safe-area-inset-top, 0px)');
+    expect(styleText).toContain('env(safe-area-inset-bottom, 0px)');
+    expect(styleText).toContain(':host([position="bottom"]) .container');
+  });
 });
 
 describe('<omni-linear>', () => {
