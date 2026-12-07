@@ -6,7 +6,8 @@
   "type": "module",
   "sideEffects": [
     "./dist/index.js",
-    "./dist/index.cjs"
+    "./dist/index.cjs",
+    "./src/index.ts"
   ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
