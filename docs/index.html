@@ -254,6 +254,26 @@ setTimeout(() =&gt; progress.done(), 800);</code></pre>
               <option value="bottom">bottom</option>
             </select>
           </label>
+          <label>
+            Height:
+            <select onchange="document.getElementById('top-bar').setAttribute('height', this.value)">
+              <option value="2px">2px</option>
+              <option value="3px" selected>3px</option>
+              <option value="5px">5px</option>
+              <option value="8px">8px</option>
+            </select>
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              onchange="
+                const bar = document.getElementById('top-bar');
+                if (this.checked) bar.setAttribute('spinner', '');
+                else bar.removeAttribute('spinner');
+              "
+            />
+            Spinner
+          </label>
         </div>
         <pre><code>&lt;omni-progress color="#3b82f6" height="3px" position="top" delay="120" auto-links&gt;&lt;/omni-progress&gt;</code></pre>
       </section>
@@ -281,6 +301,14 @@ setTimeout(() =&gt; progress.done(), 800);</code></pre>
                 document.getElementById('linear-det-label').textContent = this.value + '%';
               "
             />
+          </label>
+          <label>
+            Height:
+            <select onchange="document.getElementById('linear-det').setAttribute('height', this.value)">
+              <option value="4px">4px</option>
+              <option value="8px" selected>8px</option>
+              <option value="12px">12px</option>
+            </select>
           </label>
         </div>
 
