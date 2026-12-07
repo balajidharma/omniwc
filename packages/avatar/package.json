@@ -1,6 +1,6 @@
 {
   "name": "@omniwc/avatar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency Avatar and Avatar Group Web Components (<omni-avatar>, <omni-avatar-group>) with image fallback, initials, status indicator, and ::part() styling.",
   "license": "MIT",
   "type": "module",

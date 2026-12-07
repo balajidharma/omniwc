@@ -1,6 +1,6 @@
 {
   "name": "@omniwc/button",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency Button and Icon Button Web Components (<omni-button>, <omni-icon-button>) with variants, sizes, loading state, and ::part() styling.",
   "license": "MIT",
   "type": "module",

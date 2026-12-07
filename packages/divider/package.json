@@ -1,6 +1,6 @@
 {
   "name": "@omniwc/divider",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency Divider Web Component (<omni-divider>) supporting horizontal/vertical orientation, spacing, and optional label slot.",
   "license": "MIT",
   "type": "module",

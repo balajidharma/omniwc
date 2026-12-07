@@ -1,6 +1,6 @@
 {
   "name": "@omniwc/badge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency Badge and Tag Web Components (<omni-badge>, <omni-tag>) with variants, dot indicator, removable event, and ::part() styling.",
   "license": "MIT",
   "type": "module",
