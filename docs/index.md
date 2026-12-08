@@ -24,6 +24,13 @@ features:
     details: Ships HTMLElementTagNameMap, React JSX, Svelte svelteHTML, and Vue GlobalComponents declarations out of the box.
 ---
 
+<div class="omni-hero-banner" style="margin: 24px 0 32px;">
+  <a href="/omniwc/components/progress.html">
+    <img class="omni-banner-light" src="/assets/hero-banner-light.jpg" alt="Omni Web Components" style="width: 100%; border-radius: 14px; border: 1px solid var(--vp-c-divider);" />
+    <img class="omni-banner-dark" src="/assets/hero-banner.jpg" alt="Omni Web Components" style="width: 100%; border-radius: 14px; border: 1px solid var(--vp-c-divider);" />
+  </a>
+</div>
+
 ## Quick Start
 
 Install only the standalone packages you need — no external CSS imports or runtime dependencies required:

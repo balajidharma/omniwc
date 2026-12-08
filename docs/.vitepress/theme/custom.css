@@ -8,3 +8,15 @@
   --vp-button-brand-text: #ffffff;
   --vp-button-brand-hover-text: #ffffff;
 }
+
+.omni-banner-dark {
+  display: none;
+}
+
+html.dark .omni-banner-light {
+  display: none;
+}
+
+html.dark .omni-banner-dark {
+  display: block;
+}

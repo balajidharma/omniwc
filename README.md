@@ -1,31 +1,33 @@
-# omniwc
+<a href="https://balajidharma.github.io/omniwc/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/public/assets/hero-banner.jpg" />
+    <source media="(prefers-color-scheme: light)" srcset="./docs/public/assets/hero-banner-light.jpg" />
+    <img src="./docs/public/assets/hero-banner-light.jpg" alt="Omni Web Components" width="100%" />
+  </picture>
+</a>
 
-[![npm version](https://img.shields.io/npm/v/@omniwc/progress)](https://www.npmjs.com/package/@omniwc/progress)
-[![npm bundle size](https://img.shields.io/bundlephobia/minzip/@omniwc/progress)](https://bundlephobia.com/package/@omniwc/progress)
-[![CI](https://github.com/balajidharma/omniwc/actions/workflows/ci.yml/badge.svg)](https://github.com/balajidharma/omniwc/actions/workflows/ci.yml)
+# Omni Web Components (`omniwc`)
+
+[![CI](https://github.com/balajidharma/omniwc/actions/workflows/ci.yml/badge.svg)](https://github.com/balaji/docker/node/omniwc/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-Standalone, zero-dependency, open-source Web Component library, starting with **`@omniwc/progress`** — Top, Linear (determinate/buffer/indeterminate), and Circular SVG progress indicators in one Shadow DOM package.
+**Omni Web Components** (`@omniwc/*`) is a standalone, zero-dependency, open-source Web Component library built with native `HTMLElement` and Shadow DOM — featuring Progress, Button, Badge & Tag, Avatar, Skeleton, Divider, and optional `@omniwc/tokens`.
 
 - **Live Docs & Playground**: https://balajidharma.github.io/omniwc/
 
-![@omniwc/progress demo](./docs/public/assets/demo.gif)
-
 ## Comparison
 
-| Feature | `@omniwc/progress` | `bprogress` | `nprogress` |
-| --- | :---: | :---: | :---: |
-| **Top Route Progress Bar** (`<omni-progress-route>`) | Yes | Yes | Yes |
-| **Inline Linear & Buffer Bar** (`<omni-progress-linear>`) | Yes | No | No |
-| **Inline Circular SVG Ring** (`<omni-progress-circular>`) | Yes | No | No |
-| **Zero Runtime Dependencies** | Yes | Yes | Yes |
-| **Zero CSS Import (Shadow DOM)** | Yes | No (CSS required) | No (CSS required) |
-| **Framework-Agnostic Web Components** | Yes | No (DOM/Adapters) | No (DOM only) |
-| **Next.js App Router Adapter** | Yes (`./next`) | Yes (`@bprogress/next`) | No |
-| **UI Kit Theme Tokens (`--omni-color-*`)** | Yes | No | No |
-| **Concurrent `start()`/`done()` Ref-Counting** | Yes | Yes | No |
-| **Anti-Flash `delay` Option** | Yes | Yes | No |
-| **CDN / IIFE Global Bundle** | Yes | Yes | Yes |
+| Feature | `omniwc` (`@omniwc/*`) | Shoelace | Material Web | Radix UI | shadcn/ui |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| **Zero Runtime Dependencies** | Yes | No (`lit`) | No (`lit`) | No (React) | Yes (copy-paste) |
+| **Install Per-Component** | Yes | No (monolith) | Partial | Yes | Copy-paste |
+| **Framework-Agnostic Web Components** | Yes | Yes | Yes | No (React only) | No (React only) |
+| **Zero CSS Import (Shadow DOM)** | Yes | Theme CSS | No | No | Tailwind CSS |
+| **`::part()` Styling Hooks** | Yes | Yes | Limited | N/A | N/A |
+| **SSR-Safe Host (No `this.style` / `role` Mutation)** | Yes | Partial | Partial | Yes | Yes |
+| **Built-in RTL Logical CSS** | Yes | Yes | Yes | Manual | Manual |
+| **shadcn / Tailwind Variable Fallbacks** | Yes (`@omniwc/tokens`) | No | No | No | Native |
+| **React / Vue / Svelte JSX Types** | Yes | Partial | Manual | React only | React only |
 
 ## Packages
 
