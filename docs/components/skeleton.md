@@ -34,6 +34,8 @@ import '@omniwc/skeleton';
 
 ## Playground
 
+### Variants
+
 <div style="display:flex;flex-direction:column;gap:10px;max-width:320px;margin:16px 0;">
   <div style="display:flex;gap:12px;align-items:center;">
     <omni-skeleton variant="circle" width="40px" height="40px"></omni-skeleton>
@@ -43,10 +45,23 @@ import '@omniwc/skeleton';
   <omni-skeleton variant="rect" width="100%" height="64px" radius="8px"></omni-skeleton>
 </div>
 
+### Animations (`pulse`, `wave`, `false`)
+
+<div style="display:flex;flex-direction:column;gap:10px;max-width:320px;margin:16px 0;">
+  <omni-skeleton animation="pulse" height="16px"></omni-skeleton>
+  <omni-skeleton animation="wave" height="16px"></omni-skeleton>
+  <omni-skeleton animation="false" height="16px"></omni-skeleton>
+</div>
+
 ```html
-<omni-skeleton variant="circle" width="40px" height="40px"></omni-skeleton>
-<omni-skeleton width="180px" height="16px"></omni-skeleton>
-<omni-skeleton variant="rect" width="100%" height="64px" radius="8px"></omni-skeleton>
+<!-- Pulse (default) -->
+<omni-skeleton></omni-skeleton>
+
+<!-- Wave shimmer -->
+<omni-skeleton animation="wave"></omni-skeleton>
+
+<!-- Static (no animation) -->
+<omni-skeleton animation="false"></omni-skeleton>
 ```
 
 ## Attributes
@@ -57,7 +72,8 @@ import '@omniwc/skeleton';
 | `width` | `string` | `'100%'` (`'2.5rem'` for `circle`) | Width of the placeholder. |
 | `height` | `string` | `'1rem'` (`'2.5rem'` for `circle`) | Height of the placeholder. |
 | `radius` | `string` | `var(--omni-radius-md, 0.375rem)` | Custom border radius. |
-| `animated` | `boolean \| 'true' \| 'false'` | `true` | Enables shimmer animation (`animated="false"` disables). |
+| `animation` | `'pulse' \| 'wave' \| 'false'` | `'pulse'` | Animation mode (`pulse` opacity fade, `wave` shimmer, or `false` to disable). |
+| `animated` | `boolean \| 'true' \| 'false'` | `true` | Deprecated alias; `animated="false"` disables animation. |
 
 ## CSS Parts (`::part()`)
 

@@ -1,6 +1,7 @@
 import { OmniElement, defineElement, type OmniBaseAttributes } from '@omniwc/core';
 
 export type SkeletonVariant = 'text' | 'circle' | 'rect';
+export type SkeletonAnimation = 'pulse' | 'wave' | 'false';
 
 const SKELETON_STYLES = `
 :host {
@@ -14,6 +15,7 @@ const SKELETON_STYLES = `
   height: var(--skeleton-height, 1rem);
   border-radius: var(--skeleton-radius, var(--omni-radius-md, 0.375rem));
   background: var(--omni-color-muted, #e2e8f0);
+  animation: omni-skeleton-pulse 2s ease-in-out 0.5s infinite;
 }
 
 :host([variant="circle"]) .base {
@@ -24,25 +26,58 @@ const SKELETON_STYLES = `
 
 .base::after {
   content: '';
+  display: none;
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
-  animation: omni-skeleton-shimmer 1.5s infinite;
 }
 
+:host([animation="wave"]) .base {
+  animation: none;
+}
+
+:host([animation="wave"]) .base::after {
+  display: block;
+  animation: omni-skeleton-wave 1.6s linear 0.5s infinite;
+}
+
+:host([animation="false"]) .base,
+:host([animated="false"]) .base {
+  animation: none;
+}
+
+:host([animation="false"]) .base::after,
 :host([animated="false"]) .base::after {
   animation: none;
   display: none;
 }
 
-@keyframes omni-skeleton-shimmer {
+@keyframes omni-skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes omni-skeleton-wave {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
   100% {
     transform: translateX(100%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .base {
+    animation: none;
+  }
   .base::after {
     animation: none;
     display: none;
@@ -51,7 +86,7 @@ const SKELETON_STYLES = `
 `;
 
 export class OmniSkeletonElement extends OmniElement {
-  static observedAttributes = ['variant', 'width', 'height', 'radius', 'animated'];
+  static observedAttributes = ['variant', 'width', 'height', 'radius', 'animation', 'animated'];
 
   constructor() {
     super(SKELETON_STYLES);
@@ -92,6 +127,7 @@ export interface OmniSkeletonAttributes extends OmniBaseAttributes {
   width?: string;
   height?: string;
   radius?: string;
+  animation?: SkeletonAnimation | false;
   animated?: boolean | 'true' | 'false';
 }
 

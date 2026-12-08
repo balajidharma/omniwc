@@ -1,0 +1,10 @@
+:root {
+  --vp-c-brand-1: var(--omni-color-primary, #3b82f6);
+  --vp-c-brand-2: color-mix(in srgb, var(--omni-color-primary, #3b82f6) 88%, #000);
+  --vp-c-brand-3: var(--omni-color-primary, #3b82f6);
+  --vp-button-brand-bg: var(--omni-color-primary, #3b82f6);
+  --vp-button-brand-hover-bg: color-mix(in srgb, var(--omni-color-primary, #3b82f6) 88%, #000);
+  --vp-button-brand-active-bg: color-mix(in srgb, var(--omni-color-primary, #3b82f6) 80%, #000);
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-hover-text: #ffffff;
+}

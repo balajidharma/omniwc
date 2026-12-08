@@ -1,6 +1,6 @@
 {
   "name": "@omniwc/skeleton",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Zero-dependency Skeleton loading placeholder Web Component (<omni-skeleton>) with text, circle, and rect variants and reduced-motion support.",
   "license": "MIT",
   "type": "module",

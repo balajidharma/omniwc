@@ -17,4 +17,14 @@ describe('@omniwc/skeleton', () => {
     expect(el.hasAttribute('style')).toBe(false);
     expect(el.shadowRoot!.querySelector('[part="base"]')).not.toBeNull();
   });
+
+  it('supports pulse, wave, and false animation modes', () => {
+    const el = document.createElement('omni-skeleton') as OmniSkeletonElement;
+    el.setAttribute('animation', 'wave');
+    document.body.appendChild(el);
+    expect(el.getAttribute('animation')).toBe('wave');
+
+    el.setAttribute('animation', 'false');
+    expect(el.getAttribute('animation')).toBe('false');
+  });
 });
