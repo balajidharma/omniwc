@@ -1,10 +1,6 @@
-<a href="https://balajidharma.github.io/omniwc/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./docs/public/assets/hero-banner.jpg" />
-    <source media="(prefers-color-scheme: light)" srcset="./docs/public/assets/hero-banner-light.jpg" />
-    <img src="./docs/public/assets/hero-banner-light.jpg" alt="Omni Web Components" width="100%" />
-  </picture>
-</a>
+| Light Theme | Dark Theme |
+| :---: | :---: |
+| [![Omni Web Components (Light)](./docs/public/assets/hero-banner-light.jpg)](https://balajidharma.github.io/omniwc/) | [![Omni Web Components (Dark)](./docs/public/assets/hero-banner.jpg)](https://balajidharma.github.io/omniwc/) |
 
 # Omni Web Components (`omniwc`)
 
