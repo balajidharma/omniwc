@@ -1,6 +1,4 @@
-| Light Theme | Dark Theme |
-| :---: | :---: |
-| [![Omni Web Components (Light)](./docs/public/assets/hero-banner-light.jpg)](https://balajidharma.github.io/omniwc/) | [![Omni Web Components (Dark)](./docs/public/assets/hero-banner.jpg)](https://balajidharma.github.io/omniwc/) |
+[![Omni Web Components](./docs/public/assets/hero-banner-split.jpg)](https://balajidharma.github.io/omniwc/)
 
 # Omni Web Components (`omniwc`)
 
